@@ -1,0 +1,54 @@
+# Exact capture on smooth planar curves
+
+[Read the 12-page draft](curves.pdf) · [Explore the first cut](https://aravindkarthigeyan.com/invisible-snitch/viz/curves.html) · [LaTeX source](curves.tex) · [Review status](../../docs/STATUS.md)
+
+**Research draft, December 2026.** This is an AI-assisted proposed proof. AI reviewers examined the geometry and the final sweep. Independent human verification is still pending.
+
+## What changes when Harry knows a curve?
+
+Instead of knowing a single distance, Harry knows a set $C$ of possible starting points. An unknown point $x$ in $C$ fixes the Snitch's start. Harry knows its speed $0<v<1$ and commits to one path in the plane at speed at most one. He may wait or change direction instantly. He gets no observations before contact.
+
+The draft claims that for each such speed and each finite collection of pairwise disjoint smooth compact embedded arcs and simple closed curves avoiding the origin, there is a single path with
+
+$$
+\sup_{x\in C} \tau_x(H) < \infty,
+$$
+
+where $\tau_x(H)$ is the first time Harry and the Snitch coincide. Each component is $C^\infty$ with nonzero tangent, including at arc endpoints. The claim covers a nonconvex boundary and the choice between two concentric circles. A whole annulus and arbitrary rectifiable curves lie outside its scope.
+
+The [earlier circle paper](../snitch.pdf) gives a concrete deadline of $13.1d$ when $v\le 0.0058$. This draft uses a different construction and gives no comparable numerical deadline.
+
+## A ray that hits the boundary three times
+
+![The same ray crosses a bent ellipse three times. After Harry catches the nearest candidate and waits, the remaining curve has two distinct limiting endpoints.](cut.png)
+
+The example on page 12 starts with $(4\cos s,\sin s+8\cos^2 s)$ at speed $v=1/2$. Waiting at the origin would leave all three highlighted candidates on the same ray. Instead, Harry runs to the first contact and then waits for two time units. The two sides of the cut now have limiting endpoints $\sqrt{3}$ apart. The other two candidates survive.
+
+## Where to check the argument
+
+| Pages | Question | Step to inspect |
+| --- | --- | --- |
+| 2–3 | How can a closed loop become an arc? | The two sides separate after a stop and wait. Passing an earlier crossing instead allows a smooth completion using an odd root. |
+| 4–6 | How can Harry reshape the possible positions? | The three maneuvers in moving coordinates approximate the map $(x,y)\mapsto(y,-x+ky^2/4)$. Check the cancellation in equation (6). |
+| 7–8 | Why is approximation enough? | Having disjoint bearing intervals and nonzero bearing derivatives survives small changes in position and tangent. The next wait uses the actual resulting graphs. |
+| 9–11 | Where does **exact** capture enter? | The transport equation controls the moving graph at its diagonal. The physical clock then makes every target meet Harry in finite time. |
+
+## Reproduce the checks
+
+Run these commands from this directory. The PDF builds with pdfLaTeX and the included [vector figure](cut.pdf). After cloning the repository, open [the walkthrough](../../viz/curves.html) in a browser to step through the first cut.
+
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error curves.tex
+python check_shear.py
+python -m pip install sympy numpy scipy matplotlib
+python check_identities.py
+python example.py
+```
+
+- [check_shear.py](check_shear.py) uses only the Python standard library. It checks eight offsets at three speeds and five scales, then repeats the calculation with a smaller step. Compare [the sample output](check_shear.txt).
+- [check_identities.py](check_identities.py) checks the straight-run derivatives, the turn and selected sweep identities using SymPy.
+- [example.py](example.py) regenerates both figure formats. Rerun pdfLaTeX to include a regenerated figure in the paper.
+
+These checks cover selected calculations. The continuum guarantee depends on the analysis in the draft.
+
+The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

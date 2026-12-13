@@ -1,6 +1,16 @@
 # Status of the results
 
-## Proved (checked by AI referees and audits; not yet by a human)
+## Smooth curves · research draft
+
+[Exact capture on smooth planar curves](../paper/smooth-curves/curves.pdf) proposes that for every fixed $0<v<1$, one predetermined path catches every target starting on a known finite union of pairwise disjoint smooth compact embedded arcs and simple closed curves. The set must avoid Harry's starting point. The draft assumes regular $C^\infty$ parametrizations and permits waits.
+
+This would include the original circle conjecture and uncertainty between two concentric circles. The draft gives no explicit time bound. The $13.1d$ estimate below belongs to the earlier circle construction.
+
+AI reviewers examined the geometric reduction and the smooth sweep. The [reading guide and checks](../paper/smooth-curves/) identify the approximation and exact-contact steps. The scripts test selected identities and sample a maneuver. The draft awaits independent human review.
+
+## Original circle results checked by AI referees and audits
+
+These results also await human review.
 
 | Result | Where | Checked by |
 |---|---|---|
@@ -13,15 +23,16 @@
 | $\varepsilon > 0$: explicit path seeing every direction by $8d$ when $v \lesssim \sqrt{\varepsilon/\log(1/\varepsilon)}$ | record, Thm D1 | two referees |
 | Lower bounds: any capture needs time at least $\max\{d/(1-v)+2\pi d/(1-v)^{3/2},\ (1+2\pi)d/(1-v)+2vd/(1-v)^2\}$ | record, §"constraints" | two referees |
 
-## Conditional
+## Conditional results from the research record
 
 - Exact capture for every $v < 0.4748$, assuming one hypothesis about the end phase of a dyadic discrete chase. It is supported numerically but unproved. (record, Thms B2, A2.3, A3.5)
 
-## Open
+## Questions under review or still open
 
-- Exact capture for $v$ between $5.8\cdot10^{-3}$ and 1. Simulations of the same path succeed up to about $v = 0.2$; this proof framework appears to stop somewhere around $v \approx 0.05$.
-- Whether Harry wins for **every** $v < 1$, as the problem's author conjectures, or whether there is a threshold.
-- The head-on start (stop at first contact). Simulations say it works, through a self-tuned spiral at the last end, but there is no proof.
+- Do the new geometric construction and final transport argument establish the all-speeds claim? The [draft](../paper/smooth-curves/curves.pdf) offers a proposed solution.
+- How fast can the optimal guaranteed capture time grow as $v$ approaches one? The new construction does not quantify it.
+- How far does the older circle strategy work? Its explicit estimates reach $0.0058$. Simulations suggest success up to about $0.2$.
+- Can an immediate greedy walk finish the search after a head-on start? The new draft also stops at first contact, but then waits and reshapes the front.
 
 ## Refuted or corrected along the way
 
@@ -30,7 +41,7 @@
 - **Breakdowns seen in early simulations at $v = 1/2$ and $v = 0.8$:** these were properties of the discretisation or rounding error, not of the problem.
 - **A gap in a refereed proof.** One step of the round-6 touch-down proof used a reversed inequality. It mattered only for $\varepsilon$ below about $10^{-6000}$; the statement was true, and the proof was repaired and re-refereed.
 
-## How the checking worked
+## How the original circle proofs were checked
 
 Each new proof was written by one AI agent and sent to two others. Those referees worked independently: one checked line by line, the other rebuilt the argument and tried to break it, usually with high-precision numerical tests. Fixes were applied and recorded. Then two audits read the assembled argument end to end. One checked every interface between sections and recomputed every constant; the other refereed every change made while typesetting. The reports are in [`record/reports/`](../record/reports).
 

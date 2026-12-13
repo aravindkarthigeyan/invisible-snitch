@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.96in,bottom=.90in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\definecolor{ink}{HTML}{123650}
+\definecolor{teal}{HTML}{006E69}
+\definecolor{sub}{HTML}{496580}
+\setlength\parindent{0pt}\setlength\parskip{5pt}
+\setlength{\emergencystretch}{1.8em}
+\raggedbottom
+\makeatletter
+\def\@oddhead{\small\sffamily\color{ink}THE INVISIBLE SNITCH\hfill Smooth curves\quad / \quad\thepage}
+\def\@oddfoot{}
+\makeatother
+\newcommand{\heading}[2]{\clearpage{\color{teal}\sffamily\bfseries #1\quad / \quad #2\par}\vspace{2pt}\textcolor{teal}{\hrule height .95pt}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\smallskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\mathbf e}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\finish}{\hfill$\square$}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\thispagestyle{empty}
+{\color{teal}\sffamily\bfseries RESEARCH DRAFT\quad / \quad THE INVISIBLE SNITCH\hfill DECEMBER 2026}\par
+\vspace{5pt}
+{\color{ink}\sffamily\bfseries\fontsize{24}{28}\selectfont Exact capture on smooth planar curves\par}
+\vspace{4pt}
+{\large\color{sub}A proposed proof for nonconvex boundaries and disjoint components}\par
+\vspace{5pt}\textcolor{teal}{\hrule height 1.1pt}\vspace{3pt}
+
+\sect{The claim}
+Let $\C\subset\R^2\setminus\{0\}$ be a finite disjoint union of compact
+smooth embedded arcs and smooth simple closed curves. Smooth means
+$C^\infty$ with nonvanishing tangent, including at endpoints. The initial
+position $x\in\C$ is unknown. Harry starts at $H(0)=0$, sees nothing
+before contact, and can follow any absolutely continuous path with
+$|\dot H|\le1$. The target obeys
+\[
+ S_x(0)=x,\qquad \dot S_x=v\,\frac{S_x-H}{|S_x-H|}
+\]
+until the first contact time $\tau_x$. Harry knows $\C$ and $v$.
+
+\lead{Proposed theorem.} For every $0<v<1$ there is a single such path
+with
+\[
+ \boxed{\displaystyle \sup_{x\in\C}\tau_x<\infty .}
+\]
+In particular the boundary of any smooth Jordan domain containing the
+origin qualifies, including a boundary with arbitrarily deep indentations.
+Two concentric circles qualify as well. For $v\ge1$ even a known target
+cannot be caught, since the range derivative is at least $v-1$.
+
+\sect{How the construction works}
+\lead{1. Open each loop.} Stop at one transverse hit and wait. The
+survivors on either side separate, producing two distinct limiting
+endpoints. On later passes, earlier transverse hits can be filled in
+smoothly as auxiliary points. Pages 2--3 give the exact coordinates.
+
+\lead{2. Reshape from far away.} A long run places the arcs together
+far from Harry. By varying range and heading he can approximate a
+quadratic shear in coordinates that move and rescale with the group.
+Finite compositions turn the arcs into graphs over disjoint intervals
+of bearing. This step only requires a strict first-derivative inequality.
+Pages 4--7 prove it without any assumption on the number of folds.
+
+\lead{3. Land and sweep.} A wait reduces the relative variation of the
+radii. A straight approach creates a nearly straight graph starting at
+Harry. Pages 8--11 solve its motion by a real transport equation. The
+sweep gives exact contact even though the earlier reshaping was approximate.
+
+{\small\color{sub}The proof uses the straight-run identities and moving graph idea from the earlier circle work. It does not assume that theorem. Page 12 illustrates the first cut. The time is finite but unoptimized. This draft has not undergone independent human review.}
+
+\heading{01}{Straight runs and the choice of speed}
+Choose an integer $p\ge2$ so that $V=1-1/p\ge v$. Work at target speed
+$V$ and Harry speed at most one. Set
+\[
+ c=1-V=1/p,\qquad n=2p-1,\qquad
+ \nu=\frac V{1+V}=\frac{p-1}{n}<\tfrac12.
+\]
+An admissible path in these units becomes a physical path by multiplying
+times by $V/v$, keeping positions unchanged. At any stage a common
+length and time rescaling also preserves both speeds.
+
+\sect{Separation and auxiliary points}
+Write $\rho_i=|S_i-H|$ and $e_i=(S_i-H)/\rho_i$. Before contact
+the flow is smooth in its initial position on every compact set
+that stays separated from Harry. For two possible targets,
+\[
+ \tfrac12\frac{\dd}{\dd t}|S_i-S_j|^2
+ =V(\rho_i+\rho_j)(1-e_i\cdot e_j)\ge0 .
+\]
+Thus distinct labels cannot merge. A captured label is retired permanently.
+We will sometimes complete a curve of survivors by adding their limit
+points as auxiliary labels. These impose extra tasks for Harry and make
+the geometry compact. A limit point is never a claim that a captured
+solution continues past contact.
+
+\sect{Two coordinates for a straight run}
+During motion at unit speed in the positive horizontal direction write
+the relative position as $(z,y)$ and $\rho=\sqrt{z^2+y^2}$. Then
+$\dot z=Vz/\rho-1$, $\dot y=Vy/\rho$. Define
+\[
+ b=z+V\rho,\qquad P=\rho-z,\qquad G=y/P^\nu\quad(P>0).
+\]
+Differentiation gives $\dot b=-(1-V^2)$, $\dot P=(1+V)P/\rho$ and
+$\dot G=0$. With $P>0$ the inverse formulas are
+\[
+ 2b=(1+V)G^2P^{-1/n}-cP,\quad
+ y=G P^\nu,\qquad z=b/c-(V/c)G^2P^{-1/n}.                  \tag{1}
+\]
+The right side for $2b$ is strictly decreasing in $P$. For $G\ne0$
+it covers the real line. At $G=0$ it gives a smooth inverse for $b<0$.
+At a forward crossing extend $G$ initially by zero using
+\[
+ G=\operatorname{sgn}(y)|y|^{1/n}(\rho+z)^\nu .
+\]
+Only points on the positive axis can be caught on a straight run.
+An initial axial point $z=d>0$ is caught at time $d/c$.
+
+\sect{A coordinate at the instant of landing}
+For $y\ne0$ put $A=|y|^{1/p}(\rho+z)^V=|G|^{1+V}$, constant along
+the run. With $\sigma=\operatorname{sgn}(y)$ one can write
+\[
+ (z,y)=A\,P_\sigma(k),\qquad
+ P_\sigma(k)=\left(\frac{k^{-1}-k^n}{2},\ \sigma k^{p-1}\right),
+ \qquad \frac bA=F(k)=\frac{n/k-k^n}{n+1}.                 \tag{2}
+\]
+Indeed $\rho+z=A/k$ and $\rho-z=Ak^n$. The function $F$ decreases
+smoothly from $+\infty$ to $-\infty$, with $F'<0$ and sole zero
+$k_*=n^{1/(n+1)}$.
+
+\heading{02}{Making a finite family of separated arcs}
+\sect{Opening a loop}
+Choose a ray from Harry transverse to all components, missing their
+endpoints and meeting at least one remaining loop. Such rays exist.
+A loop cannot be contained in a ray, so its bearing image contains an
+open interval. The critical values of the smooth bearing maps have
+measure zero by the one-dimensional Sard theorem. A regular ray has
+only finitely many intersections by compactness and local isolation.
+
+Run along the ray and stop at its first intersection with a loop,
+meaning the contact time $d/c$ determined by the initial axial
+coordinate $d$. There may be earlier contacts with arcs. Near this
+loop intersection use the initial transverse coordinate $s=y$ as
+parameter, $z=z(s)$ with $z(0)=d$. At stopping time the value of $b$
+for nearby survivors is
+\[
+ b_{\rm end}=z(s)+V\sqrt{z(s)^2+s^2}-(1+V)d=O(s).
+\]
+On the two sides write $s=\pm u^p$ with $u\ge0$. Then $A$ in (2) is
+$u$ times a positive smooth factor and $b_{\rm end}/A$ extends smoothly
+with value zero. Hence $k\to k_*$ smoothly, and the range has a positive
+one-sided $u$ derivative at zero. The two limiting bearings have axial
+cosine $-V$ and opposite transverse signs.
+
+Now wait for range increment one, taking time $1/V$. The two new
+endpoints are distinct. Each is regular because adding one preserves
+the positive radial derivative. No other label can coincide with either
+endpoint, by the separation inequality on page 2 and passage to limits.
+The loop has become one compact embedded arc after completion.
+
+\sect{Earlier hits on the same run}
+At an earlier transverse hit the terminal value of $b$ is strictly
+negative. Write the initial transverse coordinate as $y=w^n$ with
+$w$ signed. The odd integer $n$ permits both sides in one chart.
+Now $G=w(\rho+z)^\nu$ using the initial coordinates, so $G'(0)>0$.
+The final $b$ is smooth in $w$. By (1) the two surviving pieces join
+across a single auxiliary point in a smooth regular chart. The subsequent
+wait is smooth there. All other points stay regular by the smooth flow
+away from contact. Distinct completed labels remain separated by the
+same inequality. Auxiliary points can be included in later runs exactly
+like other labels.
+
+Each such operation removes one loop. After finitely many operations
+we have disjoint smooth compact arcs. A family consisting only of arcs
+requires no initial cuts.
+
+\sect{One last long run}
+Choose another generic ray transverse to the arcs and missing endpoints.
+Run for a large time $T$ beyond all forward hits. Complete the earlier
+hits as just described. In the signed charts and ordinary charts the
+pair $(b_0,G)$ of initial straight-run data is a smooth embedding of
+the completed arcs. Away from the forward axis the coordinate map
+has a smooth inverse by (1), and at each crossing $G'(0)>0$ in the
+signed parameter. At a fixed sufficiently late time equal coordinate
+pairs give the same position by (1), so separation gives injectivity. These charts and data are independent of large $T$.
+The next step controls the distortion as $T$ grows.
+
+
+\heading{03}{A moving frame far from Harry}
+Use an auxiliary center $P_0$ that itself follows the target law. It
+need not be a possible target. Let its displacement from Harry be
+$R\ee$, with $\ee=(\cos\phi,\sin\phi)$, and use $\ee,\ee^\perp$ as
+a positively oriented frame. Measure offsets from $P_0$ in these
+coordinates. All distances, including $R$, use the same current unit.
+
+\sect{Admissible controls}
+In a new clock $\tau$, prescribe
+\[
+ \frac{\dd t}{\dd\tau}=\frac R V,\qquad
+ \frac{\dd\log R}{\dd\tau}=\alpha,\qquad
+ \frac{\dd\phi}{\dd\tau}=\beta,\qquad \dot P_0=V\ee .
+\]
+Here the dot is physical time in normalized speed units. Since
+$H=P_0-R\ee$, its speed is $V\sqrt{(1-\alpha)^2+\beta^2}$.
+We use just three pairs, all admissible,
+\[
+ (0,0),\qquad (1,1),\qquad (1/\nu,0).
+\]
+A bounded interval of this clock costs finite time for each finite
+starting radius. Changing the auxiliary center between operations is
+only a change of coordinates. Harry stays where he is at the join.
+
+For an offset $U=(X,Y)$ let $d=\sqrt{(1+X/R)^2+(Y/R)^2}$. A prime now
+denotes $\tau$ differentiation. Direct subtraction of the center motion gives
+\[
+ X'=\beta Y-\frac{Y^2}{R\,d(d+1+X/R)},\qquad Y'=-\beta X+Y/d .     \tag{3}
+\]
+These equations will be used only for $|U|/R$ small. In particular
+\[
+ U'=A_\beta U+R^{-1} B(U)+O(|U|^3/R^2),\quad
+ A_\beta=\begin{pmatrix}0&\beta\\-\beta&1\end{pmatrix},
+ \qquad B(X,Y)=(-Y^2/2,-XY).
+\]
+The remainder has offset derivative $O(|U|^2/R^2)$ by Taylor's theorem.
+
+\sect{Two useful operations}
+For $(1,1)$ over the fixed duration $s_*=4\pi/(3\sqrt3)$ put
+$M(s)=\exp(s A_1)$, $m=\exp(s_*/2)$. Direct exponentiation gives
+\[
+ M(s_*)=m\begin{pmatrix}-1&1\\-1&0\end{pmatrix}.              \tag{4}
+\]
+The zero in the lower right will let us separate two scales.
+
+For $(1/\nu,0)$ with initial range $R_0$, suppose $X(0)=O(L)$,
+$Y(0)=O(1)$, $L\ge1$ and $L/R_0\to0$. All offset estimates here and
+below include one derivative in the input parameters on fixed compact
+sets. Put $U_1=X/L$, $U_2=e^{-\tau}Y$. On bounded boxes (3) gives
+\[
+ U_1'=O\big(e^{(2-1/\nu)\tau}/(L R_0)\big),\qquad
+ U_2'=O\big((L e^{-\tau/\nu}+e^{(2-2/\nu)\tau}/R_0)/R_0\big).
+\]
+The same bounds hold for field derivatives in $U_1,U_2$. Both are
+integrable with integral $o(1)$ since $1/\nu>2$. Thus these scaled
+variables change by $o(1)$ in $C^1$, even up to time $\log L$.
+Indeed the integral bounds prevent exit from a larger box, and the
+variational equation and Gr\"onwall give the derivative estimate.
+
+\heading{04}{Balancing the long run and producing a shear}
+\sect{Recovering a regular shape}
+After the long run of page 3 set $R=(1+V)T$ and $L=(2R)^\nu$.
+From (1) with $b=b_0-cR$ we get
+\[
+ cP=2cR-2b_0+(1+V)G^2P^{-1/n},\qquad P=2R+O(1).
+\]
+The last estimate holds in $C^1$ by implicit differentiation. Take
+the center at displacement $(-R,0)$ in the run axes, so both frame
+axes reverse. The initial offsets are
+\[
+ (X,Y)=(-b_0/c,-L G)+o(1).
+\]
+Indeed the errors are $O(R^{2\nu-1}+R^{\nu-1})$. Apply (4).
+The nonlinear error over this fixed time is $O(L^2/R)=o(1)$
+in $C^1$, by (3) and variation of constants. The second component
+is now $m b_0/c+o(1)$, while the first divided by $L$ tends to $-mG$.
+Apply the last operation on page 4 for time $\log L$, then use $L$
+as length unit. The family converges in $C^1$ to the fixed embedding
+\[
+                 (-mG,\ m b_0/c).
+\]
+The center distance in these units is $R e^{s_*}L^{1/\nu-1}\to\infty$.
+This achieves large relative distance with no loss of a dimension.
+
+\sect{A controlled nonlinear distortion}
+Start afresh at center distance $R\to\infty$ in the current unit, with
+offsets $(x,y)$ in any fixed compact box. Fix $k>0$ and put
+$\lambda=\sqrt{kR}$. Use $(0,0)$ for time $\log\lambda$. We claim
+\[
+ X=x-ky^2/4+o(1),\qquad Y=\lambda y+o(1).                  \tag{5}
+\]
+For $W=e^{-\tau}Y$ on bounded $(X,W)$ boxes we have
+$d=1+O(1/R)$ with the same derivative bound for $d-1$. Thus
+\[
+ W'=O(1/R),\qquad X'=-e^{2\tau}W^2/(2R)+O(e^{2\tau}/R^2).
+\]
+The integrated field derivatives are bounded. The $W$ estimate keeps
+$W$ in a fixed bounded box, then integration bounds $X$ by
+a constant depending on $k$ and the box. This closes a first-exit
+argument. The variational equation gives bounded derivatives, hence
+$W=y+O((\log R)/R)$ in $C^1$. Integration gives (5), including
+the absolute $o(1)$ error even in $Y$.
+
+Next use $(1,1)$ for time $s_*$. By (3) the resulting offsets equal
+\[
+ M(s_*)\binom{x-ky^2/4}{\lambda y}
+   +ky^2 I+o(1),\qquad
+ I=\int_0^{s_*}M(s_*-s)e^{-s}B(M(s)e_2)\,\dd s,             \tag{6}
+\]
+where $e_2=(0,1)$. Indeed the offsets stay $O(\lambda)$ and differ
+from $\lambda y M(s)e_2$ by $O(1)$ throughout. Replacing the quadratic
+term by its leading part costs $O(\lambda/R)$, and the remainder costs
+$O(\lambda^3/R^2)$. The same estimates hold in $C^1$ by the variational
+equation on this fixed interval.
+
+\heading{05}{From a physical maneuver to polynomial shears}
+\sect{The second component cancels exactly}
+Set $\omega=\sqrt3/2$, $a(s)=\sin(\omega s)/\omega$,
+$b(s)=\cos(\omega s)+a(s)/2$ locally on this page. Then
+\[
+ M(s)e_2=e^{s/2}(a,b),\qquad
+ e_2^{\mathsf T}M(s_*-s)=e^{(s_*-s)/2}(-b,a).
+\]
+Since $a'=b-a/2$, $b'=b/2-a$ and $a(0)=b(s_*)=0$, equation (6) gives
+\[
+ m^{-1}I_2=\int_0^{s_*} e^{-s/2}(b^3/2-a^2 b)\,\dd s
+         =\left[e^{-s/2}a b^2/2\right]_0^{s_*}=0 .
+\]
+Finally use $(1/\nu,0)$ for time $\log\lambda$ and change length unit
+by $m\lambda$. The page 4 estimate with $L=\lambda$ proves the
+$C^1$ limit
+\[
+ \boxed{\quad (x,y)\longmapsto (y,-x+ky^2/4).\quad}         \tag{7}
+\]
+Here the large first component is divided by $m\lambda$, so the
+bounded contribution $k y^2 I_1$ vanishes. The second is multiplied
+by $\lambda$ before rescaling, so its order-one terms survive.
+The final center distance is $R e^{s_*}\lambda^{1/\nu-1}/m\to\infty$.
+Throughout all three operations the offsets are $o(R(\tau))$ in
+the units used at that instant, so there are no contacts in these steps.
+
+\sect{What approximation means}
+Any fixed finite sequence of such limiting maps is approximated in
+$C^1$ on compact sets by composing physical operations. Choose boxes
+with room around each intermediate compact image and apply the chain
+rule. Every operation leaves the new center distance tending to infinity.
+Translations are also available in this description. Replace the center
+by one shifted by a fixed vector in the current frame and use its new
+outward direction. The angular error is $O(1/R)$, and the shift gives
+the desired translation with opposite sign. This takes no time.
+
+We may take further $C^1$ limits on compact sets to design a map to
+\emph{fixed positive accuracy}. First approximate the desired map by a
+finite word of ideal operations. Then make the starting distance large
+enough to realize this one word. No infinite physical concatenation is used.
+
+\sect{Generating arbitrary one-variable polynomials}
+Taking $k\downarrow0$ in (7) gives $J(x,y)=(y,-x)$, with inverse
+$J^3$. Composing (7) with $J^{-1}$ gives a quadratic shear.
+Conjugate by $-I=J^2$ for either sign and by $J$ to exchange axes.
+Thus $(x,y)\mapsto(x,y+t x^2)$ and its horizontal analogue are
+available for every real $t$. Translations and subtraction of these
+quadratics give linear shears as well.
+
+Suppose horizontal shears of degree $j$ with arbitrary coefficient
+are available. Apply successively $y\gets y+N x^2$,
+$x\gets x+t y^j/N^{j+1}$, and $y\gets y-N x^2$ using the updated $x$.
+The net horizontal increment is $(t/N)(x^2+y/N)^j$. The vertical
+increment tends in $C^1$ to $-2t x^{2j+1}$ as $N\to\infty$.
+Thus unbounded degrees are available. The translates $(x+b)^j$ span
+all polynomials of degree at most $j$ by the Vandermonde determinant.
+Parallel shears add, so every polynomial shear is available.
+
+\heading{06}{Removing the folds without tracing them}
+\sect{Shortening each arc in the limiting coordinates}
+Let $\gamma_i:[0,1]\to\R^2$ be the disjoint limiting arcs from page 5.
+For each choose a thin disjoint tube with coordinates
+\[
+ \Phi_i(s,u)=\gamma_i(s)+u\,N_i(s),\qquad
+ N_i(s)=(-\gamma_{i,2}'(s),\gamma_{i,1}'(s))/|\gamma_i'(s)|.
+\]
+Extend slightly past the endpoints first. Local invertibility and
+compact embeddedness give a uniform width. Otherwise pairs of colliding
+coordinates with widths tending to zero would converge to the same
+base point and contradict local invertibility.
+
+In each tube define a smooth function
+\[
+ \HH(\Phi_i(s,u))=-\chi_i(s,u)\,s\,|\gamma_i'(s)|\,u
+\]
+with cutoff one near the arc and supported inside the tube. Extend by
+zero elsewhere. The Hamiltonian field $X_\HH=(\HH_y,-\HH_x)$
+on the arc equals $-s\gamma_i'(s)$. Its time-$t$ map therefore sends
+$\gamma_i(s)$ to $\gamma_i(e^{-t}s)$ exactly.
+This shortens the arcs in normalized coordinates only. The physical
+scale can grow without bound, consistently with noncontraction.
+
+Choose $\ell_0$ so the linear functional $y+\ell_0 x$ is nonzero
+on every initial tangent $\gamma_i'(0)$ and every difference between
+distinct $\gamma_i(0)$. Only finitely many choices are excluded.
+For some fixed finite $t$ the shortened arcs, followed by the linear
+shear $y\gets y+\ell_0 x$, have strictly monotone second coordinates
+with derivatives bounded away from zero and pairwise disjoint closed
+projection intervals. Both are open conditions in $C^1$.
+
+\sect{Approximating the shortening flow}
+Here are details to justify using this auxiliary flow. On a large box
+containing the trajectories with room to spare, approximate $\HH$ in
+$C^2$ by a polynomial. For instance convolve with a narrow Gaussian
+then truncate the exponential series of its kernel on the product of
+the box and the compact support. The series and its first two derivatives
+converge uniformly there. Convolution converges in $C^2$ by uniform
+continuity of the derivatives. Flow maps then converge in $C^1$ for
+the fixed time by the variational equation and Gr\"onwall.
+
+Each homogeneous polynomial is a sum of multiples of $(x+b y)^j$
+by the same Vandermonde argument. The flow of one such term preserves
+$x+b y$, so is a polynomial shear after a linear shear of coordinates.
+For the polynomial sum, repeat the product of the individual short
+flows with step $t/N$ a total of $N$ times. On a larger box one step
+has the same first-order expansion as the sum flow with $O(N^{-2})$
+error in $C^1$. Applied to position and derivative together, each
+step has Lipschitz bound $1+O(1/N)$ on bounded sets. Summation gives
+$O(1/N)$ error and prevents exit for large $N$. The intermediate short
+flows stay in the larger box as well.
+
+By page 6, one finite physical word achieves the two strict projection
+conditions. This is where approximation ends. We retain the actual
+smooth arcs produced by that word.
+
+
+\heading{07}{Landing on an almost straight graph}
+\sect{From projection to true bearings}
+After the finite word, in the final moving frame a possible position
+relative to Harry is $(R+X(s),Y(s))$. Here $R$ tends to infinity,
+the offsets are bounded in $C^1$, and the second coordinate has
+derivative bounded away from zero on each component. The projection
+intervals are separated by positive gaps, uniformly for all sufficiently
+large starting distances. This follows by choosing the finite ideal
+word with strict margins on the limiting arcs, then using $C^1$
+convergence of the physical word. Now
+\[
+ R\arctan\frac{Y(s)}{R+X(s)}=Y(s)+O_{C^1}(R^{-1}).
+\]
+Hence the actual bearings also give disjoint intervals with regular
+projection. The total angle span $\ell>0$ can be made arbitrarily small.
+All chosen physical maneuvers have finite duration and smooth dependence
+on the arc parameter, so the radial graphs are smooth. No uniform
+higher-derivative bound has been assumed.
+
+Rotate the smallest bearing to zero. Put $j=p+2$. Extend the radial
+functions over the gaps to one positive $C^{j+1}$ function of the
+bearing on $[0,\ell]$. For example interpolate the endpoint jets of
+the logarithms by polynomials, then exponentiate. The points added
+in gaps are auxiliary. Wait to add a common increment to every radius
+and use the new radius at bearing zero as length unit. With $r(s)$ the
+resulting dimensionless radius, choose the wait so that
+\[
+ r(0)=1,\qquad \|r(\ell\,\cdot)-1\|_{C^{j+1}([0,1])}\le\ell^2 .
+\]
+This is possible for every fixed prepared graph, however large its
+finite derivatives, since the denominator can be made arbitrarily large.
+
+\sect{The last straight approach}
+Run in direction zero for time $p$ in these units. Bearing zero is
+caught. Every other point has positive transverse coordinate. Use
+$s=\ell x^p$, $0\le x\le1$. In the notation of (2) we have
+\[
+ A=\ell^{1/p}x\,a(x),\quad
+ a(x)=r(s)\left(\frac{\sin s}s\right)^{1/p}(1+\cos s)^V,
+ \qquad b_{\rm end}=r(s)(\cos s+V)-(1+V).
+\]
+Here $\sin s/s$ has value one at zero. In $C^{j+1}$,
+$a=2^V+O_p(\ell^2)$ and $b_{\rm end}=O_p(\ell^2)$ with
+$b_{\rm end}(0)=0$. Division by $x$ costs one derivative by
+$B(x)/x=\int_0^1 B'(tx)\,\dd t$ for $B(0)=0$. Thus
+$b_{\rm end}/A=O_p(\ell^{2-1/p})$ in $C^j$. By (2), after dividing
+relative positions by $\ell^{1/p}|2^V P_+(k_*)|$ the curve is
+\[
+ x\,e+O_{C^j,p}(\ell^{2-1/p}),\qquad e=P_+(k_*)/|P_+(k_*)|.
+\]
+It begins exactly at zero by continuity. Rotate $e$ horizontally,
+invert the strictly increasing first coordinate and rescale by the
+horizontal endpoint. The result is a graph $(z,f_0(z))$, $0\le z\le1$,
+with $f_0(0)=0$ and arbitrarily small $C^{p+2}$ norm. The inverse
+function estimates are uniform since the first derivative tends to one.
+
+\heading{08}{A real-variable sweep for smooth graphs}
+\lead{Sweep lemma.} With target speed $V=1-1/p$, a sufficiently small
+$C^{p+2}$ graph $(z,f_0(z))$ on $[0,1]$, $f_0(0)=0$, can be caught
+from its left endpoint in time at most $2p$. Smallness depends only
+on $p$. All remaining pages are devoted to the proof.
+
+\sect{Moving graph and the physical equation}
+Use $0\le a\le 3/2$ as a clock parameter. Put $\mu=p-1$,
+$w=z-a$, and write the moving graph and Harry as
+\[
+ (z+\mu a,f(z,a)),\qquad H=(pa,g(a)),\qquad g(a)=f(a,a).
+\]
+Define
+\[
+ q=f_z,\quad M=\frac{f(z,a)-g(a)}{w},\quad q_*=q(a,a),\quad
+ L=\frac{\sqrt{1+q_*^2}}{\sqrt{1+M^2}},\quad B=1-L,\quad Q=q-M .
+\]
+Use continuous diagonal values. We seek
+\[
+ f_a=\mu M+\mu BQ,\qquad f(z,0)=f_0(z).                     \tag{8}
+\]
+Indeed, for $z>a$ the relative vector is $w(1,M)$. A label moving
+with $z'=-\mu B$ has velocity $\mu L(1,M)$ with respect to $a$.
+At the diagonal (8) implies $g'=p q_*$. The physical clock and every
+contact will be verified on page 11.
+
+\sect{Canceling the linear term}
+At fixed $a$ put
+\[
+ D_a F=\frac1{p!}\partial_z^p(w^{p-1}F)
+   =\sum_{i=1}^p {p-1\choose i-1}\frac{w^{i-1}}{i!}\partial_z^iF,
+ \qquad h=D_a f .
+\]
+Differentiation gives
+$\partial_a(D_a f)=D_a(f_a-\mu M)$ because
+$\partial_z^p(w^{p-2}g)=0$. Inverting the transform means averaging,
+\[
+ \begin{split}
+ M&=p\int_0^1 (1-t)^{p-1} h(a+tw,a)\,\dd t,\\
+ q&=p(p-1)\int_0^1 t(1-t)^{p-2}h(a+tw,a)\,\dd t .
+ \end{split}                                                \tag{9}
+\]
+In fact $w^pM=p\int_a^z(z-s)^{p-1}h(s,a)\,\dd s$. Differentiate
+$wM$ and integrate by parts for the second formula. Both kernels have
+mass one and $q_*=h(a,a)$.
+
+Since $Q=wM_z$, one has $D_a Q=h_z-pD_a M$ by differentiating
+$w^p M$. Therefore the transformed equation is
+\[
+ h_a-\mu B h_z=\mathcal R_a(h),\qquad
+ \mathcal R_a(h)=\mu\big([D_a,B]Q-pB D_a M\big),             \tag{10}
+\]
+where $[D_a,B]Q=D_a(BQ)-B D_a Q$. We first solve (10) using (9)
+as definitions. The key point is that its right side costs no derivatives.
+
+\heading{09}{Estimates at the moving diagonal}
+Use the interval $I=[-1,3]$ in $z$. Throughout this page $a\in[0,3/2]$
+and $k=1$ or $2$. Write $\|\cdot\|_k$ for the $C^k(I)$ norm. Constants
+in the estimates can depend on $p$ and the fixed interval.
+
+\sect{Weighted derivatives of averages}
+Let $Y$ be either average in (9) with kernel $P(t)$. For $1\le i\le p$
+in the case of $M$, or $1\le i\le p-1$ in the case of $q$, one has
+\[
+ w^i\partial_z^iY=
+ (-1)^{i-1}(t^iP)^{(i-1)}(1)\,h(z,a)
+ +(-1)^i\int_0^1(t^iP)^{(i)}(t)\,h(a+tw,a)\,\dd t .          \tag{11}
+\]
+For smooth input integrate by parts $i$ times. At zero all boundary
+terms vanish, and at one only the last can survive by the order of
+vanishing of $P$. Thus these weighted derivatives extend as bounded
+linear maps $C^k\to C^k$ and vanish at $z=a$. For $C^k$ input this
+follows by smooth approximation, with the formula identifying genuine
+derivatives away from $a$ by convergence on compact subintervals.
+All maps are continuous in $a$ for a given input by the integral formulas.
+
+For $\|h\|_k\le m_0$ small, all $w^i\partial_z^i B$ for $0\le i\le p$
+have norm $O(m_0^2)$ and vanish at $a$. Indeed $B$ is a smooth function
+of $q_*$ and $M$ with zero constant and linear terms. The chain rule
+distributes one weight per derivative, and $B(a)=0$. Similarly all
+$w^i\partial_z^i Q$ for $0\le i\le p-1$ have norm $O(m_0)$ and
+vanish there, including $Q(a)=0$.
+
+\sect{Dividing a product by $w$}
+If $U(a)=W(a)=0$, the bilinear map $UW/w$ extends boundedly from
+$C^k\times C^k$ to $C^k$ on this subspace. Write
+$Z=U/w=\int_0^1 U'(a+tw)\,\dd t$. It has $k-1$ controlled derivatives.
+In the $k$th derivative of $WZ$, the only remaining term off $a$ is
+\[
+ W Z^{(k)}=(W/w)(U^{(k)}-k Z^{(k-1)}).
+\]
+Both factors extend continuously, and the second vanishes at $a$.
+This proves the claim by continuity of the derivatives across $a$.
+These formulas also give continuity as the anchor $a$ moves.
+
+\sect{The source term}
+Each term of $[D_a,B]Q$ is a constant times
+\[
+ \frac{(w^j\partial_z^j B)(w^{i-j}\partial_z^{i-j}Q)}{w},
+                  \qquad 1\le j\le i\le p .
+\]
+The terms of $B D_aM$ use $B$ and $w^i\partial_z^i M$ in the same
+quotient. Both factors vanish. Hence $\|\mathcal R_a(h)\|_k\le C m_0^3$.
+The corresponding Lipschitz bounds for $B$ and $\mathcal R_a$ on this
+ball are $Cm_0$ and $Cm_0^2$ by the same product estimates and the
+mean value formula for the smooth functions of the averages.
+
+\heading{10}{Existence, reconstruction and exact contact}
+\sect{Solving the transport equation}
+Extend $f_0$ to $I$ by its degree-$(p+2)$ Taylor polynomials at the
+ends. Then $h_0=D_0 f_0$ has arbitrarily small $C^2$ norm. Multiply
+both $\mu B$ and $\mathcal R_a$ in (10) by a fixed smooth cutoff $\chi$
+supported inside $I$ and equal to one on $[0,2]$. Write
+$U=-\mu\chi B$, $G=\chi\mathcal R_a$. Start with $h^0=h_0$ and solve
+\[
+ h^{l+1}_a+U(h^l)h^{l+1}_z=G(h^l),\qquad h^{l+1}(z,0)=h_0(z).
+\]
+These linear equations have solutions by characteristics, which stay
+in $I$ by the cutoff. Differentiating up to twice in space along the
+flow and using page 10 gives, for $A=3/2$ and the supremum over time,
+\[
+ \|h^{l+1}\|_2\le(\|h_0\|_2+ACm_0^3)\exp(ACm_0^2)\le m_0
+\]
+if $\|h^l\|_2\le m_0$, $\|h_0\|_2\le m_0/2$ and $m_0$ is small.
+Equivalently differentiate the characteristic formula to avoid requiring
+third derivatives. In the difference equation the source difference is
+accompanied by $-[U(h^l)-U(h^{l-1})]h^l_z$. Their combined $C^1$ norm
+is at most $Cm_0^2\|h^l-h^{l-1}\|_1$. Thus the iterates contract in
+$C([0,A],C^1(I))$ by a factor at most $ACm_0^2\exp(ACm_0^2)<1$.
+The equation gives convergence of time derivatives in $C^0$. The limit
+$h$ solves (10) on $[0,2]$ with $|h|\le m_0$.
+
+\sect{Recovering the graph}
+Set $g(a)=p\int_0^a h(s,s)\,\dd s$, $f=g+wM$, with (9). Then
+$f_z=q$ and $D_a f=h$. Off $w=0$ all needed differentiations follow
+from the integral formula for $w^p M$ on page 9. Indeed
+\[
+ \partial_a(w^p M)=-p w^{p-1}h(a,a)
+   +p\int_a^z(z-s)^{p-1}h_a(s,a)\,\dd s ,
+\]
+so even its $p$th space derivative is justified with $h_a$ continuous.
+Equation (10) on $[0,2]$ gives
+$D_a(f_a-\mu M-\mu BQ)=0$ there. Thus $w^{p-1}$ times this residual
+is a polynomial of degree at most $p-1$ on each side. The residual
+is continuous and vanishes at the diagonal since $g'=p h(a,a)$.
+Both polynomials vanish identically. The same argument at $a=0$ for
+$f-f_0$ gives the initial condition. This proves (8).
+
+\sect{Following each target}
+Choose $\dd t/\dd a=p\sqrt{1+q_*^2}$, giving Harry speed one.
+From each initial $z_0\in(0,1]$ solve $z'=-\mu B$ until $z=a$.
+The right side is $C^1$ and $O_p(m_0^2)$, say smaller than $1/4$.
+Thus $z$ stays in $[0,2]$ before contact and $z-a$ decreases at rate
+at least $3/4$. Every contact occurs by $a=3/2$. By (8) the moving
+label has velocity $\mu L(1,M)$ in $a$, hence exactly the required
+physical velocity until it meets Harry. Since $z>a$ before this time,
+uniqueness away from contact identifies it with the actual trajectory. The time is at most
+$(3/2)p\sqrt{1+m_0^2}<2p$. Every earlier choice is finite and independent
+of the unknown label. This proves the sweep lemma and the claim. \finish
+
+
+\heading{Example}{A boundary with three crossings on one ray}
+Consider the smooth curve
+\[
+ \gamma(s)=(4\cos s,\ \sin s+8\cos^2s),\qquad 0\le s\le2\pi .
+\]
+It is the image of an ellipse under the invertible shear
+$(x,y)\mapsto(x,y+x^2/2)$, which fixes the origin. On the ray
+$y=3x/2$, $x>0$, put $u=x/4$. The equation for the intersections is
+\[
+ u^2+(6u-8u^2)^2-1=0 .
+\]
+At $0,3/8,3/4,1$ the signs alternate starting negative. There is also
+a negative root. Thus the quartic has exactly three positive roots and
+all are simple. Waiting at the origin preserves all three bearings.
+
+\begin{center}
+\includegraphics[width=.97\linewidth]{cut.pdf}
+\end{center}
+{\small\color{sub}Both panels show target positions relative to Harry, in the same orientation
+at different scales. The hollow circles are limiting endpoints. The image
+uses the straight-run identities with $V=1/2$.}
+
+\sect{What changes at the cut}
+The nearest crossing is at distance $d_1\approx1.70569$. Run for
+$2d_1$ in the ray direction, then wait two time units. The target at
+crossing 1 has been caught. The limiting directions of its two neighbors
+are at signed angles $\pm 120^\circ$ from the heading. Each limiting
+radius is now one, hence the endpoint separation is $\sqrt3$. This is
+the actual change from a loop to a completed arc. The middle and outer
+crossings both survive this step.
+
+\sect{Numerical check of the separate maneuver on page 6}
+With $k=1$, the script \texttt{check\_shear.py} tests (7) on eight offsets
+for each of $V=0.5,0.75,0.9$. The maximum sampled Euclidean error over
+all three speeds is below $0.089$ at $\lambda=16$, $0.005$ at $256$ and
+$0.000306$ at $4096$. Halving the integration step changes the computed
+offsets by less than $1.8\cdot 10^{-8}$ in these tests.
+These sample checks do not certify a continuum of contacts. That
+conclusion rests on the estimates on pages 2--11.
+\end{document}

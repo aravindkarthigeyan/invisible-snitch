@@ -1,10 +1,17 @@
 # The Invisible Snitch
 
-A pursuit problem with an invisible target, and a proof that the pursuer wins when the target is slow enough.
+Can one path catch an invisible target that always runs directly away? Harry knows its speed and the set of possible starting points. He has to choose his entire path before he starts.
+
+| Where can the Snitch start? | What the argument gives | Read it |
+|---|---|---|
+| On a circle of known radius $d$ | Exact capture by $13.1d$ for $v\le 0.0058$ | [Illustrated proof](paper/readable/snitch-readable.pdf) · [Explicit bound](paper/snitch.pdf) |
+| On smooth curves, including nonconvex boundaries or two concentric circles | **Research draft** proposing finite-time exact capture for every fixed $0<v<1$ | [12-page paper](paper/smooth-curves/curves.pdf) · [Guide and checks](paper/smooth-curves/) |
+
+Both arguments await independent human review. The animation below shows the original circle strategy.
 
 ![The capture path from the proof: run through the front, touch down tangentially, walk the front all the way round](docs/images/design-T.gif)
 
-## The problem
+## The original problem
 
 Harry starts at the origin and can move at speed at most 1. The Snitch starts at a known distance $d$ from him, in a direction $\alpha$ that he does not know. At every moment the Snitch runs directly away from Harry at speed $v < 1$:
 
@@ -21,9 +28,19 @@ Harry cannot see the Snitch until he is close to it, so he must **fix his whole 
 
 Because Harry's path cannot depend on $\alpha$, he is really chasing every possible Snitch at once: one for each starting direction. Together these form a curve, the **front**, that spreads outward as Harry moves. Winning means sweeping the whole front.
 
-The problem was posed in the video [*The Invisible Golden Snitch Riddle*](https://youtu.be/0xVusHRQePQ) (channel DON'T PANIC MATH), together with the author's notes ([Drive folder](https://drive.google.com/drive/folders/1BZDTF5uLdSdwhBKyj1G7YVmpgvtjJJr8)). The author believes Harry wins for every $v < 1$, even with $\varepsilon = 0$; that is still open.
+The problem was posed in the video [*The Invisible Golden Snitch Riddle*](https://youtu.be/0xVusHRQePQ) (channel DON'T PANIC MATH), together with the author's notes ([Drive folder](https://drive.google.com/drive/folders/1BZDTF5uLdSdwhBKyj1G7YVmpgvtjJJr8)). The author conjectures that Harry wins for every $v < 1$, even with $\varepsilon = 0$.
 
-## The result
+## Smooth curves and all speeds below one
+
+The [new draft](paper/smooth-curves/curves.pdf) asks what happens if Harry knows a smooth curve instead of one distance. A single ray can cross a nonconvex boundary three times. Waiting at the origin keeps all three candidates on that ray.
+
+Harry first catches the nearest candidate on the ray and waits. This opens the loop into an arc. He then uses distant maneuvers to arrange the remaining arcs on disjoint intervals of bearing. The last step uses a moving graph to sweep them exactly.
+
+**[Step through the first cut](https://aravindkarthigeyan.com/invisible-snitch/viz/curves.html)** · [See the example and proof map](paper/smooth-curves/) · [Review the source](paper/smooth-curves/curves.tex)
+
+The proposed result covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
+
+## The original circle result
 
 > **Theorem.** If $v \le 5.8\cdot 10^{-3}$, then for every vision radius $\varepsilon \in (0, d)$ there is an explicit path, fixed in advance and of speed at most 1, along which every starting direction is seen by time $13.1\,d$.
 >
@@ -33,7 +50,7 @@ Neither the speed limit nor the time depends on $\varepsilon$, and that is what 
 
 The speed limit is small because the proof is still conservative, not because the path stops working. In simulations the same path sweeps the front, in a time that does not depend on $\varepsilon$, up to about $v = 0.2$.
 
-## How the path works
+## How the circle path works
 
 **[▶ Try the interactive simulation](https://aravindkarthigeyan.com/invisible-snitch/viz/)**: adjust the Snitch's speed and the vision radius, and compare with the obvious start the proof avoids.
 
@@ -42,7 +59,7 @@ The speed limit is small because the proof is still conservative, not because th
 3. **Walk.** From the touch-down point he walks along the front in steps of length $\varepsilon$, always heading for the next unseen candidate.
 4. **Close.** After going all the way round, he walks into the end of the front he left behind at touch-down. Because he left it tangentially, that end has not curled into a spiral, and the walk finishes.
 
-## Why it works: the proof in one page
+## The circle proof in one page
 
 The difficulty is near Harry. As he approaches a piece of the front, the Snitches there are pushed sideways, and small kinks get amplified. Any uniform bound on the front's shape blows up as $\varepsilon \to 0$. The proof instead tracks, for every pair of points on the front, the gap between the arc length and the straight-line distance. It shows this gap stays small **at every scale from $\varepsilon$ up to a fixed size**, with constants that do not depend on $\varepsilon$.
 
@@ -56,7 +73,7 @@ The difficulty is near Harry. As he approaches a piece of the front, the Snitche
 
 A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_OVERVIEW.md)**.
 
-## Two versions of the proof
+## Two versions of the circle proof
 
 | | [Readable version](paper/readable/snitch-readable.pdf) (42 pages) | [Explicit version](paper/snitch.pdf) (50 pages) |
 |---|---|---|
@@ -70,7 +87,8 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 
 | Path | What it is |
 |---|---|
-| [`paper/readable/snitch-readable.pdf`](paper/readable/snitch-readable.pdf) | **Start here.** The readable 42-page standalone proof that some $v_0 > 0$ works, with pictures and no computer step. Sources and figure scripts are in the same folder. |
+| [`paper/smooth-curves/`](paper/smooth-curves/) | Research draft on exact capture for smooth curves, with its source, illustrated example and reproducible checks. |
+| [`paper/readable/snitch-readable.pdf`](paper/readable/snitch-readable.pdf) | The readable 42-page standalone proof that some $v_0 > 0$ works, with pictures and no computer step. Sources and figure scripts are in the same folder. |
 | [`paper/snitch.pdf`](paper/snitch.pdf) | The explicit 50-page standalone paper proving the theorem and corollary with $v_0 = 5.8\cdot10^{-3}$. |
 | [`paper/verify_constants.py`](paper/verify_constants.py) | Checks all 218 numerical conditions the proof relies on, in 50-digit arithmetic. |
 | [`record/short-paper-v1.pdf`](record/short-paper-v1.pdf) | The first version of the short paper (43 pages, $v_0 = 6\cdot10^{-5}$). Version 2 sharpened three estimates (tilts, near pairs, far pairs and length) to reach $5.8\cdot10^{-3}$. |
@@ -82,6 +100,8 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 
 ## Check it yourself
 
+The [smooth-curve checks](paper/smooth-curves/#reproduce-the-checks) cover the shear maneuver, algebraic identities and the three-crossing example. The commands below check the original circle paper.
+
 ```bash
 pip install mpmath
 python paper/verify_constants.py          # ends with: ALL 218 CONDITIONS HOLD
@@ -90,21 +110,19 @@ pip install numpy matplotlib pillow
 python numerics/simulate_design_T.py --v 0.1 --eps 0.03
 ```
 
-To rebuild the papers, run `pdflatex snitch.tex` twice in `paper/`, or `pdflatex snitch_human.tex` twice in `paper/readable/`.
+To rebuild the two circle papers, run `pdflatex snitch.tex` twice in `paper/`, or `pdflatex snitch_human.tex` twice in `paper/readable/`.
 
-## Status: please read
+## Review status
 
-- **Not yet checked by a human.** Every proof was checked by independent AI referees (two per piece) and by two end-to-end audits of the assembled argument. No human mathematician has verified it. Treat it as a detailed, carefully checked claim, not an established theorem.
-- **The readable version is the newest piece.** It has had two referee passes and one audit, fewer than the explicit paper.
-- **The constants are tight by design.** Several of the 218 conditions hold with margins below 0.1%. They are checked exactly, but they leave no room for slips.
-- **Simulation is evidence, not proof.** Nothing is claimed for $v > 5.8\cdot10^{-3}$. The framework of the proof assumes the front is nearly straight at every scale, which stops being true somewhere around $v \approx 0.05$; reaching the $v \approx 0.2$ that simulations suggest needs a different kind of argument.
-- **Still open:** whether Harry wins for every $v < 1$ (the author's conjecture), or whether there is a threshold.
+- **Smooth curves.** AI reviewers checked the geometric construction and the final sweep. The proposed all-speeds result still needs human review. The example and numerical tests cover individual steps.
+- **Original circle papers.** The explicit paper received two referee passes per piece and two end-to-end AI audits. The readable version received two AI referee passes and one audit. The explicit bound depends on 218 numerical conditions, several with margins below 0.1%.
+- **Simulation.** The circle simulation illustrates the older strategy beyond its proven speed range. It does not implement the smooth-curve construction.
 
 Details, including what was refuted and what was corrected along the way, are in **[docs/STATUS.md](docs/STATUS.md)**.
 
 ## How this was made
 
-This work came out of a multi-agent research run with Claude (Anthropic) in Claude Code. Separate AI agents proposed proofs, ran numerical experiments, refereed each other's work independently, and audited the assembled argument. A human directed the project throughout. The research record keeps the full trail, including the mistakes that were caught.
+The smooth-curve draft and its walkthrough were developed with OpenAI Codex under human direction. The earlier circle papers and research record came out of a multi-agent research run with Claude (Anthropic) in Claude Code. Separate AI agents proposed proofs, ran numerical experiments, refereed each other's work independently, and audited the assembled argument. A human directed the project throughout. The research record keeps the full trail, including the mistakes that were caught.
 
 ## License
 

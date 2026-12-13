@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opening a loop · The Invisible Snitch</title>
+<meta name="description" content="Step through the first contact and wait in a proposed exact-capture proof for smooth curves.">
+<style>
+:root {
+  color-scheme:light dark;
+  --bg:#edf2f3; --paper:#fff; --ink:#102f46; --sub:#526774; --rule:#cbd8dc;
+  --front:#00756b; --point:#be4a20; --grid:#e6eef0; --faint:#92a5ae;
+  --accent:#005f5a; --soft:#e7f5f2;
+}
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#101b23; --paper:#182732; --ink:#e9f2f6; --sub:#b2c4cf; --rule:#375160;
+    --front:#65d9ca; --point:#ffa578; --grid:#223842; --faint:#68838f;
+    --accent:#77e1d4; --soft:#1e403f; }
+}
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,sans-serif }
+main { width:min(1100px, 93%); margin:0 auto; padding:24px 0 52px }
+h1,h2,p { margin:0 }
+nav,.line,.buttons,.key { display:flex; align-items:center; gap:10px }
+nav,.line { justify-content:space-between }
+nav { border-bottom:1px solid var(--rule); padding-bottom:14px; flex-wrap:wrap }
+a { color:var(--accent); text-underline-offset:3px; font-weight:600 }
+nav a { font-size:14px }
+h1 { margin:5px 0 12px; font-size:clamp(31px,4.2vw,52px); line-height:1.08; letter-spacing:-.04em }
+h2 { font-size:21px; line-height:1.25; letter-spacing:-.025em }
+.kicker,.number { font:600 12px/1.4 ui-monospace,Consolas,monospace; letter-spacing:.09em; text-transform:uppercase }
+.kicker { color:var(--accent); margin:24px 0 8px }
+.number { letter-spacing:0; font-size:15px; text-transform:none; color:var(--ink) }
+.intro { max-width:81ch; color:var(--sub); margin-bottom:24px }
+.stage { display:grid; grid-template-columns:1.68fr 1fr; background:var(--paper); border:1px solid var(--rule); border-radius:16px; overflow:hidden }
+figure { margin:0; min-width:0; display:flex; flex-direction:column; justify-content:center; border-right:1px solid var(--rule) }
+svg { width:100%; display:block; overflow:hidden }
+#field { background-color:var(--paper) }
+.front { stroke:var(--front); stroke-width:.086; fill:none; stroke-linejoin:round; stroke-linecap:round }
+.dots { fill:var(--point); stroke:var(--paper); stroke-width:.065 }
+.ends { stroke:var(--point); fill:var(--paper); stroke-width:.075 }
+.key { border-top:1px solid var(--rule); flex-wrap:wrap; padding:14px 18px; column-gap:18px; font-size:13px }
+.key span { display:flex; gap:7px; align-items:center }
+.key i { display:inline-block; width:10px; height:10px; border-radius:50%; background:currentColor }
+.key .curve { width:20px; height:3px; border-radius:2px; color:var(--front) }
+.key .axial { color:var(--point) }
+.key .end { background:none; border:2px solid var(--point) }
+aside { padding:clamp(16px,2.4vw,28px); display:flex; flex-direction:column; justify-content:center; gap:16px }
+.line { color:var(--sub); font-size:14px; flex-wrap:wrap }
+input { width:100%; margin:0; height:28px; accent-color:var(--front); cursor:pointer }
+button { font:600 14px system-ui,sans-serif; padding:10px 12px; color:var(--ink); background:var(--paper); border:1px solid var(--rule); border-radius:8px; cursor:pointer; min-height:44px }
+button:hover,button[aria-pressed=true] { background:var(--soft); border-color:var(--front) }
+button:focus-visible,a:focus-visible,input:focus-visible { outline:3px solid var(--point); outline-offset:2px }
+.buttons { flex-wrap:wrap; gap:6px }
+.buttons button { flex:auto }
+#play { background:var(--accent); color:var(--paper); border-color:var(--accent); min-width:70px }
+#explain { color:var(--sub); font-size:15px; margin-top:7px; min-height:5.9em }
+.inset { border:1px solid var(--rule); background:var(--bg); border-radius:10px; padding:12px 14px 8px }
+.inset svg { height:142px }
+.inset p { font-size:13px; color:var(--sub); text-align:center }
+#zoom .front { stroke-width:.053 }
+#zoom .ends { stroke-width:.045 }
+.notes { display:grid; grid-template-columns:1fr 1fr; gap:32px; margin:28px 0 0 }
+.notes p { color:var(--sub); margin-top:8px; font-size:15px }
+@media (max-width:780px) {
+  main { padding-top:16px }
+  .stage,.notes { grid-template-columns:1fr }
+  .intro { font-size:15px; margin-bottom:16px }
+  figure { border-right:0; border-bottom:1px solid var(--rule) }
+  #field { max-height:52vh }
+  .key { padding:10px 14px; gap:7px 14px; font-size:12px }
+  aside { gap:12px }
+  #explain { min-height:0 }
+  .notes { gap:20px }
+  .buttons button { font-size:13px; padding:8px }
+}
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="index.html">← The Invisible Snitch</a><a href="../paper/smooth-curves/curves.pdf#page=12">Page 12 of the draft ↗</a></nav>
+  <p class="kicker">Smooth curves &nbsp; / &nbsp; First contact &nbsp; / &nbsp; v = ½</p>
+  <h1>How a loop opens into an arc</h1>
+  <p class="intro">One ray crosses the starting curve three times. Harry runs along it until he catches the nearest candidate, then waits. Watch the two sides of the cut separate as every surviving Snitch moves directly away from him.</p>
+  <noscript>Enable JavaScript to move the timeline, or <a href="../paper/smooth-curves/cut.png">view the before and after figure</a>.</noscript>
+  <div class="stage">
+    <figure>
+      <svg id="field" viewBox="-9 -11.5 18 16" role="img" aria-label="A bent ellipse, the ray Harry follows, and the possible positions of the Snitch at the selected time">
+        <defs><pattern id="grid" x="0" y="0" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M0 1V0H1" fill="none" stroke="var(--grid)" stroke-width=".035"/></pattern></defs>
+        <rect x="-9" y="-11.5" width="18" height="16" fill="url(#grid)"/>
+        <path id="initial" stroke="var(--faint)" stroke-width=".042" stroke-dasharray=".13 .13" fill="none"/>
+        <path d="M0 0L7.4 -11.1" fill="none" stroke="var(--point)" stroke-width=".048" stroke-dasharray=".19 .16"/>
+        <path id="trail" stroke="var(--ink)" stroke-width=".07" fill="none"/>
+        <g id="scene">
+          <path class="front" id="front"/>
+          <g class="dots"><circle id="near" r=".18"/><circle id="middle" r=".18"/><circle id="far" r=".18"/></g>
+          <g class="ends" id="ends"><circle id="left" r=".16"/><circle id="right" r=".16"/></g>
+          <circle id="harry" r=".195" fill="var(--ink)" stroke="var(--paper)" stroke-width=".055"/>
+        </g>
+      </svg>
+      <figcaption class="key"><span><i></i>Harry</span><span><i class="curve"></i>Possible positions</span><span><i class="axial"></i>On the ray</span><span><i class="end"></i>Limiting ends</span></figcaption>
+    </figure>
+    <aside aria-label="Explore the first cut">
+      <div>
+        <div class="line"><label for="time">Elapsed time</label><span id="clock" class="number"></span></div>
+        <input type="range" id="time" min="0" max="1000" step="1" value="0">
+        <div class="buttons"><button id="play" type="button">Play</button><button id="start" type="button">Start</button><button id="hit" type="button">First hit</button><button id="finish" type="button">After wait</button></div>
+      </div>
+      <div aria-live="polite"><h2 id="phase"></h2><p id="explain"></p></div>
+      <div class="inset">
+        <div class="line"><span>Endpoint separation</span><span class="number" id="gap"></span></div>
+        <svg id="zoom" viewBox="-2.8 -1.65 5.6 3.3" role="img" aria-label="Detail centered on Harry, showing the cut and the gap between its two limiting endpoints">
+          <path id="chord" stroke="var(--point)" fill="none" stroke-dasharray=".09 .06" stroke-width=".032"/>
+          <use href="#scene" id="detail"/>
+        </svg>
+        <p>Close-up centered on Harry</p>
+      </div>
+    </aside>
+  </div>
+  <section class="notes">
+    <div><h2>Why the gap reaches √3</h2><p>At contact, the two sides approach Harry at angles of +120° and −120° from his heading. After two time units at speed ½, their limiting distances from Harry are both 1. The chord between them has length √3. The hollow circles are limits of neighboring positions.</p></div>
+    <div><h2>What remains to be done</h2><p>The other two candidates on the ray survive. This example illustrates only the first cut. The <a href="../paper/smooth-curves/curves.pdf">research draft</a> proposes a separate reshaping maneuver and a final sweep to catch the full curve. It awaits independent human review.</p></div>
+  </section>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const axis = [2 / Math.sqrt(13), 3 / Math.sqrt(13)];
+const position = (z,y) => [axis[0]*z - axis[1]*y, -(axis[1]*z + axis[0]*y)]; // SVG y points down
+function root(lo,hi) {
+  const f = u => u*u + (6*u-8*u*u)**2 - 1;
+  for (let j=0;j<55;j++) {
+    const m=(lo+hi)/2;
+    if ((f(lo)<0)===(f(m)<0)) lo=m;
+    else hi=m;
+  }
+  return (lo+hi)/2;
+}
+const crossings = [root(0,3/8),root(3/8,3/4),root(3/4,1)];
+const ranges = crossings.map(u => u*Math.sqrt(52));
+const contact = 2*ranges[0], duration = contact+2;
+const angle0 = Math.atan2(6*crossings[0]-8*crossings[0]**2,crossings[0]);
+
+// Cosine spacing resolves both sides of the first crossing. Store the
+// straight-run invariants from eq. (1) once, in the heading frame.
+const samples = [];
+const count = 1200;
+for (let j=1;j<count;j++) {
+  const s = angle0 + Math.PI*(1-Math.cos(Math.PI*j/count));
+  const x = 4*Math.cos(s), y = Math.sin(s)+8*Math.cos(s)**2;
+  const z = x*axis[0]+y*axis[1], h = y*axis[0]-x*axis[1];
+  const r = Math.hypot(z,h);
+  const G = z>=0 ? Math.cbrt(h*(r+z)) : h/Math.cbrt(r-z);
+  samples.push([z+0.5*r,G]);
+}
+function survivor([initialB,G],run,wait) {
+  const b=initialB-0.75*run;
+  // For v=1/2 and w=(rho-z)^(1/3), w^4 + 4 b w - 3 G^2 = 0.
+  // Bisect on the positive root. No sample coincides with the removed label.
+  let lo=0, hi=8;
+  for (let j=0;j<42;j++) {
+    const w=(lo+hi)/2;
+    if (w*w*w*w+4*b*w<3*G*G) lo=w;
+    else hi=w;
+  }
+  const w=(lo+hi)/2, z=(2*b-w*w*w)/3, h=G*w;
+  const scale=1+wait/(2*Math.hypot(z,h));
+  return position(run+z*scale,h*scale);
+}
+function frame(t) {
+  const run=Math.min(t,contact), wait=t-run;
+  const harry=position(run,0);
+  const axial=ranges.map(r=>position(r+t/2,0));
+  // Until the hit both limits are the same candidate. After it use the
+  // two limiting bearings. Never evolve the captured trajectory through zero.
+  const ends = [1,-1].map(sign => t<contact ? axial[0] :
+    position(contact-wait/4, sign*wait*Math.sqrt(3)/4));
+  const curve=[ends[0], ...samples.map(p=>survivor(p,run,wait)), ends[1]];
+  return {run,wait,harry,axial,ends,curve};
+}
+const xy = pair => pair.map(n=>n.toFixed(5)).join(',');
+function circle(id,[x,y]) {
+  el(id).setAttribute('cx',x);
+  el(id).setAttribute('cy',y);
+}
+let now=0, playing=false, last=0, request=0;
+function render(t) {
+  now=t;
+  const f=frame(t);
+  const path='M'+f.curve.map(xy).join('L');
+  if (t===0) el('initial').setAttribute('d',path);
+  el('front').setAttribute('d',path);
+  el('trail').setAttribute('d','M0,0L'+xy(f.harry));
+  circle('harry',f.harry);
+  el('near').style.display = t<contact ? '' : 'none';
+  if (t<contact) circle('near',f.axial[0]);
+  circle('middle',f.axial[1]);
+  circle('far',f.axial[2]);
+  circle('left',f.ends[0]);
+  circle('right',f.ends[1]);
+  el('ends').style.display = t>contact ? '' : 'none';
+  const shift='translate('+(-f.harry[0])+' '+(-f.harry[1])+')';
+  el('detail').setAttribute('transform',shift);
+  el('chord').setAttribute('transform',shift);
+  el('chord').setAttribute('d','M'+xy(f.ends[0])+'L'+xy(f.ends[1]));
+  el('time').value=Math.round(1000*t/duration);
+  el('time').setAttribute('aria-valuetext',t.toFixed(3)+' time units');
+  el('clock').textContent=t.toFixed(3)+' / '+duration.toFixed(3);
+  el('gap').textContent=t<contact ? 'Closed loop' : (Math.sqrt(3)*f.wait/2).toFixed(3);
+  for(const [id,stage] of [['start',0],['hit',contact],['finish',duration]]) {
+    el(id).setAttribute('aria-pressed',String(t===stage));
+  }
+  const [title,description] = t===0 ?
+    ['Three crossings','All three orange candidates lie on the same ray. Waiting here would preserve their common bearing. Press Play or drag the timeline.'] :
+    t<contact ? ['Running along the ray','Harry moves at speed 1. Each orange candidate moves at speed ½, so the gap to the nearest one closes at speed ½.'] :
+    t===contact ? ['First contact','The nearest candidate meets Harry. Its neighbors approach from two different directions. Harry stops here and waits.'] :
+    t<duration ? ['Waiting at the cut','The two sides move away from Harry. The hollow endpoints separate along different rays, leaving a gap in the curve.'] :
+    ['One open arc','The two ends are now √3 apart. Two orange candidates still lie on the original ray. Harry needs another maneuver to reach them.'];
+  if (el('phase').textContent!==title) {
+    el('phase').textContent=title;
+    el('explain').textContent=description;
+  }
+}
+function stop() {
+  playing=false;
+  cancelAnimationFrame(request);
+  el('play').textContent = now===duration ? 'Replay' : 'Play';
+}
+function jump(t) { render(t); stop(); }
+function tick(stamp) {
+  if (!playing) return;
+  const next=now+Math.min(80,stamp-last)/1600;
+  last=stamp;
+  if (next>=duration) { jump(duration); return; }
+  render(now<contact && next>=contact ? contact : next);
+  request=requestAnimationFrame(tick);
+}
+el('play').onclick=()=>{
+  if (playing) { stop(); return; }
+  if (now===duration) render(0);
+  playing=true;
+  last=performance.now();
+  el('play').textContent='Pause';
+  request=requestAnimationFrame(tick);
+};
+el('start').onclick=()=>jump(0);
+el('hit').onclick=()=>jump(contact);
+el('finish').onclick=()=>jump(duration);
+el('time').oninput=event=>{
+  const part=Number(event.target.value);
+  jump(part===Math.round(1000*contact/duration) ? contact : duration*(part/1000));
+};
+jump(0);
+</script>
+</body>
+</html>

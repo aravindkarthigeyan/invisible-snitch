@@ -114,7 +114,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px sol
 
 <div class="wrap">
   <header>
-    <span class="eyebrow">Pursuit problem · proved for v ≤ 5.8·10⁻³</span>
+    <span class="eyebrow">Circle strategy · explicit bound for v ≤ 5.8·10⁻³</span>
     <h1>The Invisible Snitch</h1>
     <p>Harry starts at the centre and runs at speed at most 1. The Snitch starts at distance 1 in a direction he cannot see and always flees straight away from him at speed <b>v</b>: <span class="eq">S′ = v·(S − H)/|S − H|</span>. Harry must commit to his whole path in advance and come within his vision radius <b>ε</b> of the Snitch, whichever direction it started in. Every gold dot below is one possible Snitch. The path is the one from the proof: once every dot has turned grey, Harry has won against all of them at once.</p>
   </header>
@@ -183,7 +183,7 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px sol
     <div style="display:grid;gap:14px">
       <h2>In numbers</h2>
       <div class="nums">
-        <div class="num"><span class="v mono">5.8·10⁻³</span><span class="k">largest proven Snitch speed v₀</span></div>
+        <div class="num"><span class="v mono">5.8·10⁻³</span><span class="k">speed bound for this strategy</span></div>
         <div class="num"><span class="v mono">13.1</span><span class="k">capture time, in units of the starting distance</span></div>
         <div class="num"><span class="v mono">218</span><span class="k">numerical conditions, checked in 50-digit arithmetic</span></div>
         <div class="num"><span class="v mono">50</span><span class="k">pages in the short paper (from a 163-page record)</span></div>
@@ -193,9 +193,16 @@ footer{color:var(--muted);font-size:13px;display:grid;gap:6px;border-top:1px sol
   </section>
 
   <section style="display:grid;gap:14px">
-    <h2>How far the proven speed has come</h2>
-    <p class="note">Largest Snitch speed with a proof of exact capture, on a logarithmic scale.</p>
+    <h2>Speed bounds for the circle strategy</h2>
+    <p class="note">The explicit bounds for this strategy, on a logarithmic scale.</p>
     <div class="chartbox" id="chart"></div>
+  </section>
+
+  <section class="box" style="display:grid;gap:8px">
+    <span class="eyebrow">Separate research draft · smooth curves</span>
+    <h2>What if the Snitch can start on a bent loop?</h2>
+    <p>A single ray can cross the same boundary three times. A different strategy begins by catching the nearest candidate and waiting. The draft proposes exact capture for every fixed speed between zero and one, and awaits human review.</p>
+    <a href="curves.html" style="color:var(--accent);font-weight:600">Explore the first cut →</a>
   </section>
 
   <footer>
@@ -336,7 +343,7 @@ size();init();if(reduce)$('play').textContent='Play';requestAnimationFrame(tick)
 (function chart(){
   const w=900,h=190,l=40,r=30,top=46,ax=118;
   const x=e=>l+(e+56)/(56)*(w-l-r);   // log10 from -56 to 0
-  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Proven speed limit rose from 4e-51 to 6e-5; method ceiling about 1e-4; simulations work to about 0.2">`;
+  let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="The circle strategy’s bound rose from 4e-51 to 0.0058. Simulations reach about 0.2.">`;
   s+=`<rect x="${x(Math.log10(5.8e-3))}" y="${top-8}" width="${x(Math.log10(.2))-x(Math.log10(5.8e-3))}" height="${ax-top+8}" fill="var(--gold-soft)"/>`;
   s+=`<line x1="${l}" x2="${w-r}" y1="${ax}" y2="${ax}" stroke="var(--muted)" stroke-width="1"/>`;
   for(let e=-50;e<=0;e+=10){s+=`<line x1="${x(e)}" x2="${x(e)}" y1="${ax}" y2="${ax+5}" stroke="var(--muted)"/>`+
@@ -348,7 +355,7 @@ size();init();if(reduce)$('play').textContent='Play';requestAnimationFrame(tick)
     `<text x="${x(e)}" y="${yy+8}" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="middle">${val}</text>`;});
   s+=`<text x="${x(-2.2)}" y="${top+8}" fill="var(--gold)" font-family="Inter, sans-serif" font-size="12.5" font-weight="600" text-anchor="end">simulations succeed</text>`;
   s+=`<text x="${x(-2.2)}" y="${top+24}" fill="var(--muted)" font-family="JetBrains Mono, monospace" font-size="12" text-anchor="end">up to v ≈ 0.2</text>`;
-  s+=`<text x="${l}" y="${h-8}" fill="var(--muted)" font-family="Inter, sans-serif" font-size="12">Shaded: beyond what is proved, but inside what simulation shows works.</text>`;
+  s+=`<text x="${l}" y="${h-8}" fill="var(--muted)" font-family="Inter, sans-serif" font-size="12">Shading marks the range observed in simulations beyond the explicit bound.</text>`;
   $('chart').innerHTML=s+'</svg>';
   function sup(e){const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return String(e).split('').map(c=>m[c]).join('');}
 })();
