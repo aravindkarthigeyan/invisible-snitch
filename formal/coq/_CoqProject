@@ -31,8 +31,10 @@ Coefficients.v
 Complete.v
 Consequences.v
 CriticalValues.v
+CrossingInverse.v
 Curved.v
 CutLimits.v
+DivideInterior.v
 DivideZero.v
 Earlier.v
 Euler.v
@@ -49,6 +51,8 @@ FirstCut.v
 Fixed.v
 Flatten.v
 Flow.v
+FrameBounds.v
+FrameDef.v
 GenericAxis.v
 Geometry.v
 GlobalInverse.v
@@ -74,6 +78,7 @@ Means.v
 Metric.v
 Mixed.v
 Model.v
+MovingFrame.v
 Nonlinear.v
 Offset.v
 PolarSmooth.v
@@ -106,6 +111,10 @@ Speed.v
 Stack.v
 Stereo.v
 StereoDef.v
+StopChart.v
+StopCompletion.v
+StopParam.v
+StopScale.v
 StraightRun.v
 Sweep.v
 SweepCore.v

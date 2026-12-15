@@ -228,3 +228,27 @@ Check Shorten.short_family.
 Print Assumptions Shorten.short_family.
 Check ShearShorten.shear_shorten_stable.
 Print Assumptions ShearShorten.shear_shorten_stable.
+
+From Snitch Require FrameDef FrameBounds MovingFrame CrossingInverse DivideInterior StopScale StopParam StopChart StopCompletion.
+Check MovingFrame.frame_equivalence.
+Print Assumptions MovingFrame.frame_equivalence.
+Check MovingFrame.frame_controls_safe.
+Print Assumptions MovingFrame.frame_controls_safe.
+Check MovingFrame.frame_prepares.
+Print Assumptions MovingFrame.frame_prepares.
+Check FrameBounds.frame_value_bounds.
+Print Assumptions FrameBounds.frame_value_bounds.
+Check FrameBounds.frame_derivative_bounds.
+Print Assumptions FrameBounds.frame_derivative_bounds.
+Check CrossingInverse.crossing_inverse.
+Print Assumptions CrossingInverse.crossing_inverse.
+Check DivideInterior.divide_interior.
+Print Assumptions DivideInterior.divide_interior.
+Check StopScale.stop_scale.
+Print Assumptions StopScale.stop_scale.
+Check StopParam.stop_param.
+Print Assumptions StopParam.stop_param.
+Check StopChart.stop_chart.
+Print Assumptions StopChart.stop_chart.
+Check StopCompletion.smooth_stop.
+Print Assumptions StopCompletion.smooth_stop.

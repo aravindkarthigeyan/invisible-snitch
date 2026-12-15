@@ -40,7 +40,7 @@ $$
  \left(\frac{(1+V)d-(1-V^2)T}{1-V}-1,\ 0\right).
 $$
 
-This establishes continuity at the earlier crossing. Smooth regularity in the signed odd-root parameter remains open. At the stopping crossing [SmoothWait.v](SmoothWait.v) verifies smoothness and a nonzero tangent **given** smooth extensions of $A$ and $B/A$ and a positive derivative of the extended $A$ at its zero. Deriving these extensions from the original curve is still required.
+This establishes continuity at the earlier crossing. Smooth regularity in the signed odd-root parameter remains open.
 
 ## From a list of maneuvers to exact capture
 
@@ -115,3 +115,21 @@ The conditional theorem **geometry_of_far_placement** shows precisely what would
 [LoopCut.v](LoopCut.v) proves **first_loop_stage**. Choose a subfamily containing a loop, for instance the union of all loops. The path stops at the first intersection in this subfamily, may catch earlier labels outside it, and then waits. The proof checks the stage in the original coordinates. The only label caught from the chosen subfamily is the selected crossing.
 
 [ShearShorten.v](ShearShorten.v) treats a separate step later in the manuscript. Given finitely many parametrized arcs with distinct base points and nonzero initial tangents, one linear shear and one finite shortening time give the required strict projections, allowing each parameter to be reversed. [ArcStability.v](ArcStability.v) shows that the result survives sufficiently small perturbations of positions and first derivatives. Restricting to short parameter intervals describes the desired image of an ideal flow. Discarding the other starting labels would invalidate a pursuit proof. A physical realization for the entire family remains necessary.
+
+## Smooth extension at the stopping crossing
+
+[StopCompletion.v](StopCompletion.v) proves **smooth_stop** at any positive crossing of a family transverse to the horizontal axis. [CrossingInverse.v](CrossingInverse.v) first makes the transverse coordinate a local parameter. [StopParam.v](StopParam.v) then uses $y=\sigma e(t-1/2)^p$ for $\sigma=\pm1$ and $e>0$. The side $t>1/2$ covers a punctured one-sided neighborhood of the crossing. This change of parameter makes both initial coordinate derivatives zero at $t=1/2$.
+
+[StopScale.v](StopScale.v) writes the extended scale as $A=(t-1/2)a(t)$ with $a$ smooth and strictly positive. The numerator $B$ vanishes at the stop and has zero derivative there. [DivideInterior.v](DivideInterior.v) gives a smooth quotient $g=B/(t-1/2)$ with $g(1/2)=0$. Thus $g/a$ extends the required ratio. [StopChart.v](StopChart.v) now supplies every input to [SmoothWait.v](SmoothWait.v). The completed endpoint has a nonzero tangent, and for $t>1/2$ the formula agrees exactly with a physical survivor.
+
+## The moving frame
+
+[MovingFrame.v](MovingFrame.v) verifies equation (3) in both directions and constructs a finite physical clock for each of the three control pairs in the draft. For $\nu=v/(1+v)$ these pairs are $(0,0),(1,1),(1/\nu,0)$. **frame_prepares** converts a family of solutions of the offset equations into a single admissible pursuit stage. It requires a solution for each input label with $1+X/R>0$ throughout the prescribed interval.
+
+[FrameBounds.v](FrameBounds.v) checks the approximation
+
+$$
+(X',Y')=(\beta Y,-\beta X+Y)+\frac1R(-Y^2/2,-XY)+E.
+$$
+
+For $|X|,|Y|\le M\le R/2$, each component of $E$ is bounded by $6M^3/R^2$. Its derivative along a differentiable family of offsets, at fixed $R$, is bounded by $16M^2(|dX|+|dY|)/R^2$. These local bounds do not yet give the integrated estimates on the trajectories over the growing time intervals in the draft.
