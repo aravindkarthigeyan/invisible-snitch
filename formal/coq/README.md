@@ -244,9 +244,14 @@ From Snitch Require FarLanding LoopCut ShearShorten.
 Check LoopCut.first_loop_stage.
 Check ShearShorten.shear_shorten_stable.
 Check FarLanding.far_exact_capture.
+From Snitch Require Oscillation.
+Check Oscillation.uniform_oscillations.
+Check Oscillation.large_second_derivative.
 Print FarLanding.FarPlacement.
 Check FarLanding.geometry_of_far_placement.
-From Snitch Require Reduction.
+From Snitch Require PowerParameters Reduction.
+Check PowerParameters.power_interval.
+Check PowerParameters.transverse_power.
 Print Reduction.LoopSurgery.
 Print Reduction.LongReshaping.
 Check Reduction.smooth_curves_reduction.

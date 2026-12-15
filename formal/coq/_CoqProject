@@ -97,8 +97,10 @@ Nonlinear.v
 OffAxis.v
 Offset.v
 OrdinaryMotion.v
+Oscillation.v
 PolarSmooth.v
 PowerMean.v
+PowerParameters.v
 Prefix.v
 Quotient.v
 RadialGlue.v

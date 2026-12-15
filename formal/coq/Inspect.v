@@ -310,3 +310,17 @@ Check Tracking.tracked_preparation.
 Print Assumptions Tracking.tracked_preparation.
 Print Reduction.LoopSurgery.
 Print Reduction.LongReshaping.
+
+From Snitch Require Oscillation.
+Check Oscillation.uniform_oscillations.
+Print Assumptions Oscillation.uniform_oscillations.
+Check Oscillation.large_second_derivative.
+Print Assumptions Oscillation.large_second_derivative.
+
+From Snitch Require PowerParameters.
+Check PowerParameters.simultaneous_powers.
+Print Assumptions PowerParameters.simultaneous_powers.
+Check PowerParameters.power_interval.
+Print Assumptions PowerParameters.power_interval.
+Check PowerParameters.transverse_power.
+Print Assumptions PowerParameters.transverse_power.

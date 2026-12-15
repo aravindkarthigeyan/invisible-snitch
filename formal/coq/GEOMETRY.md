@@ -125,13 +125,13 @@ For each fixed $0<v<1$, choose $p=\lceil 1/(1-v)\rceil$. [FarLanding.v](FarLandi
 
 Both conclusions use [ExactBy](Consequences.v), including uniqueness of first contact time and impossibility of continued avoidance. The deadlines may vary with the family. The proof uses the fact that $x\mapsto x^p$ is onto the closed unit interval, so converting the interpolated radius to the landing parameter loses no labels.
 
-For example, take the single arc
+[Oscillation.v](Oscillation.v) checks a concrete example. Consider the single arc
 
 $$
 u\longmapsto \left(R+\frac{\sin(Nu)}{N},u\right),\qquad 0\le u\le1,\quad N\ge 1 .
 $$
 
-Here $M=g=1$ works for every frequency $N$. The slope in the first coordinate is bounded by one and the second-coordinate derivative is one. Each arc is smooth. The second derivative of the first coordinate can grow like $N$, yet for a fixed speed the **same range threshold** works for the entire sequence. This is an application of the general theorem. It gives one path per known arc, with no assertion that one path works simultaneously for all frequencies.
+Here $M=g=1$ works for every frequency $N$. The slope in the first coordinate is bounded by one and the second-coordinate derivative is one. Each arc is smooth. For every $N\ge\pi/2$, **large_second_derivative** gives a parameter at which the second derivative of the first coordinate equals $-N$. Nevertheless **uniform_oscillations** gives the **same range threshold** for every real frequency $N\ge1$ at each fixed speed. It also proves membership in the original smooth-curves class. The path and deadline may depend on the known arc.
 
 The conditional theorem **geometry_of_far_placement** shows precisely what would suffice for arbitrary curves. For each family and $p$ one must obtain physical stages at arbitrarily large relative range with the same $M,g$, up to a common rotation and positive scaling. **FarPlacement is still unproved.** As in [Boundary.v](Boundary.v), a stage may already catch all labels. This implication alone gives no method to construct the stage.
 
@@ -200,3 +200,35 @@ $$
 The scale and the arcs are fixed before the requested shear, shortening time, tolerance and minimum range. For a label at parameter $u$, the ideal output is the shear of the point at parameter $e^{-\tau}u$. If orientation is reversed, the same reversal is made on both sides of the comparison. The actual physical stage must transport each label of the completed long-run set to the matched point of an actual approximating arc. All labels must survive that stage, including auxiliary points used in the completion.
 
 **tracked_preparation** verifies that these data give the needed physical stage and the first-order comparison. This closes a logical loophole in using the weaker **Prepared** interface alone, which permits a stage to catch every label and leave the output unused. The existence of the tracked motion is part of **LongReshaping** and remains open. Once it is supplied, **robust_landing** uses one positive tolerance for the entire family. From there through first contact all steps are exact.
+
+## One parameter for several earlier hits
+
+[PowerParameters.v](PowerParameters.v) proves **simultaneous_powers** and **power_interval**. Given any finite list of earlier hit parameters, a single smooth increasing bijection can be chosen with a prescribed order at every preimage of a hit. Start with the identity on the original interval. If the current parameter of the next hit is $a$, precompose the current map with
+
+$$
+u\longmapsto a+u^{2p-1}.
+$$
+
+Use the inverse images of the old interval endpoints as the new interval endpoints. The map has nonzero derivative except at zero. Earlier prescribed orders therefore persist under the new composition, and the new hit has order exactly $2p-1$. After affine rescaling, **power_interval** maps $[0,1]$ onto the original parameter interval. Its derivative is strictly positive at every interior parameter away from the listed hits.
+
+For a smooth transverse ordinate, **transverse_power** verifies the factorization
+
+$$
+y(q(u))=(u-u_i)^{2p-1}h(u),\qquad y'(q(u_i))h(u_i)>0.
+$$
+
+The factor $h$ is smooth on $(0,1)$. This gives the same parameter $q$ at all crossings, even for a highly folded arc.
+
+## A possible route to global gluing
+
+The rest of this section is a proof plan for **LoopSurgery**. To connect the new parameter with [BackCompletion.v](BackCompletion.v), take a smooth signed odd root of the nonzero factor $h$ near each hit. Use a slightly larger interval at the outset so the original endpoints have smooth neighborhoods.
+
+For the loop that is opened, the selected hit is its only struck point. Start its periodic parametrization at that hit, unwrap one period, and use the fraction of the period
+
+$$
+\phi(u)=\frac{u^p}{u^p+(1-u)^p},\qquad 0\le u\le1 .
+$$
+
+Its derivative is positive in the interior. Both endpoint approaches have order $p$, matching the two stopping charts. Use the smooth chart to extend across each endpoint. The physical trajectory of the stopped label ends at contact.
+
+A formal implementation must tie the chosen transverse parametrizations to the tagged components in [Reduction.v](Reduction.v), check coverage and agreement on overlapping neighborhoods, and preserve the periodic seams of uncut loops. The [completed separation theorem](CompletedSeparation.v) handles distinct original labels. The two endpoint images of the same opened label require the separate endpoint-gap theorem.
