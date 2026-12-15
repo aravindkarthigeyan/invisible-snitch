@@ -61,6 +61,6 @@ The scripts cover selected calculations. To rebuild the formal results from this
 make -C ../../formal/coq -j4 verify
 ~~~
 
-The universal smooth-curves claim still depends on the geometric construction in the draft.
+[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. The universal smooth-curves claim still depends on constructing such a configuration for arbitrary input curves.
 
 The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

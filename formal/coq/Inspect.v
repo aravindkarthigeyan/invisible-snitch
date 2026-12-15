@@ -202,3 +202,29 @@ Check PolarSmooth.polar_smooth.
 Print Assumptions PolarSmooth.polar_smooth.
 Check FarArcs.far_projection.
 Print Assumptions FarArcs.far_projection.
+
+From Snitch Require FarLanding CriticalValues RayDef RaySlope RayFinite RayFamily RotateFamily LoopRay AlignRay LoopCut ArcStability GenericAxis Shorten ShearShorten.
+Check FarLanding.narrow_exact_capture.
+Print Assumptions FarLanding.narrow_exact_capture.
+Check FarLanding.far_exact_capture.
+Print Assumptions FarLanding.far_exact_capture.
+Check FarLanding.far_landing.
+Print Assumptions FarLanding.far_landing.
+Check FarLanding.geometry_of_far_placement.
+Print Assumptions FarLanding.geometry_of_far_placement.
+Check FarLanding.smooth_curves_of_far_placement.
+Print Assumptions FarLanding.smooth_curves_of_far_placement.
+Check CriticalValues.regular_subinterval.
+Print Assumptions CriticalValues.regular_subinterval.
+Check RayFamily.generic_first_crossing.
+Print Assumptions RayFamily.generic_first_crossing.
+Check LoopRay.loop_ray_exists.
+Print Assumptions LoopRay.loop_ray_exists.
+Check LoopCut.first_loop_stage.
+Print Assumptions LoopCut.first_loop_stage.
+Check ArcStability.strict_arcs_open.
+Print Assumptions ArcStability.strict_arcs_open.
+Check Shorten.short_family.
+Print Assumptions Shorten.short_family.
+Check ShearShorten.shear_shorten_stable.
+Print Assumptions ShearShorten.shear_shorten_stable.

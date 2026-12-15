@@ -123,7 +123,7 @@ To rebuild the two circle papers, run `pdflatex snitch.tex` twice in `paper/`, o
 
 ## Review status
 
-- **Smooth curves.** The small-graph sweep has a machine-checked proof. The full geometric reduction still needs formalization and the all-speeds draft awaits independent human review.
+- **Smooth curves.** Coq verifies the small-graph sweep, the first loop cut and [exact capture for two classes of curves](formal/coq/GEOMETRY.md#two-exact-capture-theorems). The full geometric reduction still needs formalization and the all-speeds draft awaits independent human review.
 - **Original circle papers.** The explicit paper received two referee passes per piece and two end-to-end AI audits. The readable version received two AI referee passes and one audit. The explicit bound depends on 218 numerical conditions, several with margins below 0.1%.
 - **Simulation.** The circle simulation illustrates the older strategy beyond its proven speed range. It does not implement the smooth-curve construction.
 

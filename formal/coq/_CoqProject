@@ -1,8 +1,10 @@
 -Q . Snitch
 Algebra.v
+AlignRay.v
 Analysis.v
 AnalysisBase.v
 ArcGraph.v
+ArcStability.v
 Average.v
 AverageCore.v
 AverageDef.v
@@ -28,6 +30,7 @@ CoefficientSyntax.v
 Coefficients.v
 Complete.v
 Consequences.v
+CriticalValues.v
 Curved.v
 CutLimits.v
 DivideZero.v
@@ -39,12 +42,14 @@ EulerTower.v
 EulerTransport.v
 Evolution.v
 FarArcs.v
+FarLanding.v
 FastSweep.v
 FiniteLabels.v
 FirstCut.v
 Fixed.v
 Flatten.v
 Flow.v
+GenericAxis.v
 Geometry.v
 GlobalInverse.v
 Glue.v
@@ -61,6 +66,8 @@ Landing.v
 LandingBounds.v
 LandingChart.v
 LandingRate.v
+LoopCut.v
+LoopRay.v
 Main.v
 Maneuvers.v
 Means.v
@@ -75,13 +82,20 @@ Prefix.v
 Quotient.v
 RadialGlue.v
 RationalArc.v
+RayDef.v
+RayFamily.v
+RayFinite.v
+RaySlope.v
 Reconstruct.v
 RotateBearing.v
+RotateFamily.v
 Scalars.v
 ScaleLimits.v
 SegmentInverse.v
 Sharper.v
 Shear.v
+ShearShorten.v
+Shorten.v
 SignedChart.v
 SimilarStage.v
 Similarity.v

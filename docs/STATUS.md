@@ -12,7 +12,7 @@ AI reviewers examined the geometric reduction and the smooth sweep. The [reading
 
 The [formal development](../formal/coq/) proves exact capture at every $0<v<1$ for sufficiently small graphs through the origin. It uses a modified analytic argument. At $V=1-1/p$, any prescribed relative time margin $\delta>0$ is possible for sufficiently small graphs, with deadline at most $p(1+\delta)$ and necessary time at least $p$.
 
-The [geometric proofs](../formal/coq/GEOMETRY.md) include the straight-run flow, a transverse cut with two distinct limiting endpoints, and an unconditional theorem for finite sets. They also give an explicit sufficient condition for capture using a finite list of motions. **Existence of the required preparation for arbitrary smooth curves is unproved here.** In particular, this work does not establish the all-speeds circle conjecture.
+The [geometric proofs](../formal/coq/GEOMETRY.md) verify the choice of a transverse ray and the first physical cut when a loop is present. They also prove exact capture for finite sets, sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections. [FarLanding.v](../formal/coq/FarLanding.v) gives the precise hypotheses and a sufficient condition for the full theorem. **Existence of the required preparation for arbitrary smooth curves is unproved here.** In particular, this work does not establish the all-speeds circle conjecture.
 
 ## Original circle results checked by AI referees and audits
 

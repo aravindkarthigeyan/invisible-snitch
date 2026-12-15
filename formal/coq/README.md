@@ -4,7 +4,7 @@
 
 This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
 
-For the geometry, see [the first cut, finite maneuvers and landing](GEOMETRY.md). The development also proves [exact capture for every finite set](FiniteLabels.v) at all speeds strictly between zero and one.
+For the geometry, see [the first cut, finite maneuvers and landing](GEOMETRY.md). For every fixed speed strictly between zero and one, Coq proves exact capture for [finite sets](FiniteLabels.v), [sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections](FarLanding.v).
 
 **Start with [Analysis.v](Analysis.v), [Consequences.v](Consequences.v) and [Sharper.v](Sharper.v).** The following are checked theorem types. The proposition AnalysisStep is defined in [Main.v](Main.v).
 
@@ -181,7 +181,7 @@ Boundary.geometry_of_smooth_curves : SmoothCurves -> GeometryStep
 
 The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication.
 
-The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a given transverse crossing. A full geometric argument still has to control the choice of cuts, global smooth completion, the approximation of ideal shears by physical motion, and the finite smooth reshaping. [Landing.v](Landing.v) proves the high-order landing estimate and the physical preparation for a sufficiently narrow radial graph. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
+The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a given transverse crossing. [LoopCut.v](LoopCut.v) selects a transverse ray and verifies the first physical cut when a loop is present. A full geometric argument still has to prove global smooth completion, approximation of ideal shears by physical motion, and the finite smooth reshaping. [Landing.v](Landing.v) proves the high-order landing estimate and the physical preparation for a sufficiently narrow radial graph. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
 
 ## Verification record
 
@@ -231,6 +231,12 @@ From Snitch Require FirstCut Maneuvers FiniteLabels.
 Check FirstCut.first_cut.
 Print Maneuvers.FiniteLanding.
 Check Maneuvers.finite_landing_capture.
+From Snitch Require FarLanding LoopCut ShearShorten.
+Check LoopCut.first_loop_stage.
+Check ShearShorten.shear_shorten_stable.
+Check FarLanding.far_exact_capture.
+Print FarLanding.FarPlacement.
+Check FarLanding.geometry_of_far_placement.
 Check FiniteLabels.finite_set_capture.
 ~~~
 
