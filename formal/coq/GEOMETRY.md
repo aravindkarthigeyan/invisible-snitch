@@ -40,7 +40,7 @@ $$
  \left(\frac{(1+V)d-(1-V^2)T}{1-V}-1,\ 0\right).
 $$
 
-This establishes continuity at the earlier crossing. Smooth regularity in the signed odd-root parameter remains open.
+This establishes continuity at the earlier crossing. [BackCompletion.v](BackCompletion.v) strengthens this to a smooth regular extension in the signed odd-root parameter at a transverse crossing.
 
 ## From a list of maneuvers to exact capture
 
@@ -133,3 +133,21 @@ $$
 $$
 
 For $|X|,|Y|\le M\le R/2$, each component of $E$ is bounded by $6M^3/R^2$. Its derivative along a differentiable family of offsets, at fixed $R$, is bounded by $16M^2(|dX|+|dY|)/R^2$. These local bounds do not yet give the integrated estimates on the trajectories over the growing time intervals in the draft.
+
+## The two kinds of crossing
+
+[CutArcs.v](CutArcs.v) proves **first_loop_arcs**. After the transverse stop, two disjoint compact neighborhoods of the new endpoints are embedded arcs under the definition in [Main.v](Main.v). Every point on these arcs except the added endpoints belongs to the actual physical survivor set. The result uses a strictly monotone projection onto the tangent in [LocalArc.v](LocalArc.v). These neighborhoods alone need not contain the rest of the loop.
+
+For an earlier hit the parameter must include both signs. Write $n=2p-1$, $c=1-V$ and let $b<0$ be the terminal value of the straight-run coordinate. Choose a signed parameter $w$ such that $y=e w^n$ with $e>0$. Then the signed invariant $G$ is smooth with positive derivative at zero, as shown in [BackParam.v](BackParam.v). To invert the chart, solve
+
+$$
+cK^{n+1}+2bK=(1+V)G^2,\qquad K>0.
+$$
+
+[BackRoot.v](BackRoot.v) normalizes $K$ by $(-2b/c)^{1/n}$ and inverts $z\mapsto z^{n+1}-z$ on an interval extending below one. The positive root exists, is unique and depends smoothly on the data, including when $G=0$. [BackChart.v](BackChart.v) identifies the survivor position with
+
+$$
+\left(\frac{G^2/K-K^n}{2},\,G K^{p-1}\right).
+$$
+
+[BackWait.v](BackWait.v) proves regularity before and after waiting. Finally **smooth_earlier** in [BackCompletion.v](BackCompletion.v) verifies agreement on both punctured sides and identifies the auxiliary point. It gives one smooth chart through the earlier hit. Its restriction to a sufficiently short closed interval is an embedded arc.

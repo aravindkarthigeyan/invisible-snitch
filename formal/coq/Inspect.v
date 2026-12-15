@@ -252,3 +252,23 @@ Check StopChart.stop_chart.
 Print Assumptions StopChart.stop_chart.
 Check StopCompletion.smooth_stop.
 Print Assumptions StopCompletion.smooth_stop.
+
+From Snitch Require LocalArc CutArcs BackDef BackRoot BackChart BackWait BackParam BackCompletion.
+Check LocalArc.local_arc.
+Print Assumptions LocalArc.local_arc.
+Check CutArcs.first_loop_arcs.
+Print Assumptions CutArcs.first_loop_arcs.
+Check BackRoot.backRoot_unique.
+Print Assumptions BackRoot.backRoot_unique.
+Check BackRoot.backRoot_smooth.
+Print Assumptions BackRoot.backRoot_smooth.
+Check BackChart.back_chart.
+Print Assumptions BackChart.back_chart.
+Check BackWait.back_wait_regular.
+Print Assumptions BackWait.back_wait_regular.
+Check BackParam.back_param.
+Print Assumptions BackParam.back_param.
+Check BackCompletion.smooth_earlier.
+Print Assumptions BackCompletion.smooth_earlier.
+Check BackCompletion.back_component.
+Print Assumptions BackCompletion.back_component.

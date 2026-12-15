@@ -10,6 +10,12 @@ AverageCore.v
 AverageDef.v
 AverageEuler.v
 Axis.v
+BackChart.v
+BackCompletion.v
+BackDef.v
+BackParam.v
+BackRoot.v
+BackWait.v
 Bearing.v
 Boundary.v
 Bridge.v
@@ -33,6 +39,7 @@ Consequences.v
 CriticalValues.v
 CrossingInverse.v
 Curved.v
+CutArcs.v
 CutLimits.v
 DivideInterior.v
 DivideZero.v
@@ -70,6 +77,7 @@ Landing.v
 LandingBounds.v
 LandingChart.v
 LandingRate.v
+LocalArc.v
 LoopCut.v
 LoopRay.v
 Main.v
