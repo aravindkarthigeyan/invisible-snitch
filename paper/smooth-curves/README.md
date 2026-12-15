@@ -61,6 +61,6 @@ The scripts cover selected calculations. To rebuild the formal results from this
 make -C ../../formal/coq -j4 verify
 ~~~
 
-[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. The universal smooth-curves claim still depends on constructing such a configuration for arbitrary input curves.
+[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. The [remaining obligations](../../formal/coq/Reduction.v) concern global smooth parametrization after a cut and physical realization of the reshaping maneuver. The full theorem is conditional on both.
 
 The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

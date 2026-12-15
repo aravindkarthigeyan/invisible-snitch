@@ -13,6 +13,7 @@ Axis.v
 BackChart.v
 BackCompletion.v
 BackDef.v
+BackOrdinary.v
 BackParam.v
 BackRoot.v
 BackWait.v
@@ -35,6 +36,8 @@ CoefficientOrders.v
 CoefficientSyntax.v
 Coefficients.v
 Complete.v
+CompletedRun.v
+CompletedSeparation.v
 Consequences.v
 CriticalValues.v
 CrossingInverse.v
@@ -60,6 +63,8 @@ Flatten.v
 Flow.v
 FrameBounds.v
 FrameDef.v
+FrontChart.v
+FrontRoot.v
 GenericAxis.v
 Geometry.v
 GlobalInverse.v
@@ -78,6 +83,7 @@ LandingBounds.v
 LandingChart.v
 LandingRate.v
 LocalArc.v
+LongRun.v
 LoopCut.v
 LoopRay.v
 Main.v
@@ -88,7 +94,9 @@ Mixed.v
 Model.v
 MovingFrame.v
 Nonlinear.v
+OffAxis.v
 Offset.v
+OrdinaryMotion.v
 PolarSmooth.v
 PowerMean.v
 Prefix.v
@@ -100,6 +108,9 @@ RayFamily.v
 RayFinite.v
 RaySlope.v
 Reconstruct.v
+Reduction.v
+RegularMotion.v
+RobustLanding.v
 RotateBearing.v
 RotateFamily.v
 Scalars.v
@@ -127,6 +138,7 @@ StraightRun.v
 Sweep.v
 SweepCore.v
 TimeExtension.v
+Tracking.v
 Transform.v
 Transverse.v
 TransverseSides.v

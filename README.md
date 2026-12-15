@@ -40,7 +40,7 @@ Harry first catches the nearest candidate on the ray and waits. This opens the l
 
 The proposed result covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
 
-**[Machine-checked results in Coq](formal/coq/)** cover the final sweep for sufficiently small graphs, the two limiting endpoints at a transverse cut, and exact capture from any finite set of starting points. The global construction for arbitrary curves remains open in the formalization.
+**[Machine-checked results in Coq](formal/coq/)** include exact capture from finite sets, sufficiently small graphs, sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections. [The geometric reduction](formal/coq/GEOMETRY.md) identifies two remaining obligations for arbitrary curves. The all-speeds circle case remains open in the formalization.
 
 ## The original circle result
 
@@ -123,7 +123,7 @@ To rebuild the two circle papers, run `pdflatex snitch.tex` twice in `paper/`, o
 
 ## Review status
 
-- **Smooth curves.** Coq verifies the small-graph sweep, the first loop cut and [exact capture for two classes of curves](formal/coq/GEOMETRY.md#two-exact-capture-theorems). The full geometric reduction still needs formalization and the all-speeds draft awaits independent human review.
+- **Smooth curves.** Coq verifies the small-graph sweep, the first loop cut and [exact capture for two classes of curves](formal/coq/GEOMETRY.md#two-exact-capture-theorems). Two geometric steps remain open in [the Coq proof](formal/coq/Reduction.v). The all-speeds draft awaits independent human review.
 - **Original circle papers.** The explicit paper received two referee passes per piece and two end-to-end AI audits. The readable version received two AI referee passes and one audit. The explicit bound depends on 218 numerical conditions, several with margins below 0.1%.
 - **Simulation.** The circle simulation illustrates the older strategy beyond its proven speed range. It does not implement the smooth-curve construction.
 

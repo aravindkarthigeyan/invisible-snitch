@@ -1,6 +1,29 @@
-# What happens to the front during a straight run?
+# Geometry of exact capture in Coq
 
-The [smooth-curves draft](../../paper/smooth-curves/curves.tex) opens each loop by running to a transverse crossing and waiting. [FirstCut.v](FirstCut.v) proves a local version of that step. [Maneuvers.v](Maneuvers.v) gives a separate sufficient condition for exact capture in terms of explicit maps on sets of points.
+[Reduction.v](Reduction.v) connects the verified parts of the [smooth-curves argument](../../paper/smooth-curves/curves.tex). Its final theorem is **conditional**.
+
+~~~coq
+Theorem smooth_curves_reduction : LoopSurgery -> LongReshaping -> SmoothCurves.
+~~~
+
+## What remains to be proved?
+
+**LoopSurgery.** After cutting the first loop on a regular ray, the explicit set of survivors plus the added points must have a global decomposition with one fewer loop. The physical stage, smooth local charts, separation and finite list of added points are checked. A local parametrization around each hit does not itself give one global smooth regular parametrization for the newly opened loop or for an arc with several earlier hits.
+
+**LongReshaping.** After all loops are open, a physical stage must place the remaining family sufficiently close to the ideal shortened arcs in a distant frame. The reference arcs must represent the actual long-run data. Their parametrizations are chosen before the tolerance. The long-run duration may depend on that tolerance. The pointwise field estimates need to be integrated with control of first derivatives, and the shortening flow needs to be approximated by realizable motions. [Shear.v](Shear.v) checks the ideal polynomial operations and a cancellation in the turn. It provides only part of this argument.
+
+The proof counts loops in a given decomposition, selects the first hit among all loop components and applies **LoopSurgery** once per loop. At count zero it applies **LongReshaping**, then the [robust landing theorem](RobustLanding.v) and the [analytic sweep](README.md). Both missing statements are propositions in theorem types. Printing foundational assumptions alone cannot detect them. See [how to inspect both](README.md#reproduce-and-inspect).
+
+## What is already verified?
+
+| Part of the argument | Checked result |
+|---|---|
+| Select and cut | [LoopCut.v](LoopCut.v) chooses the ray and gives the physical stage. [CutArcs.v](CutArcs.v) extracts two disjoint smooth endpoint neighborhoods. |
+| Complete the set | [CompletedRun.v](CompletedRun.v) constructs a finite enlargement of the survivor set. [CompletedSeparation.v](CompletedSeparation.v) preserves separation even at limiting points. |
+| Ordinary labels | [OrdinaryMotion.v](OrdinaryMotion.v) proves smoothness and nonzero velocity at every surviving regular label. It also proves preservation of entire families when no point is struck. |
+| Take a long run | [LongRun.v](LongRun.v) gives a common duration threshold and proves that the time-independent coordinate pair separates the original labels. |
+| Choose the target | [ShearShorten.v](ShearShorten.v) supplies a finite time and one shear. [RobustLanding.v](RobustLanding.v) gives a tolerance and a distance threshold sufficient for exact capture. |
+| Land and sweep | [FarLanding.v](FarLanding.v) proves [two exact capture theorems](#two-exact-capture-theorems) without either open hypothesis. |
 
 ## A transverse stop creates two endpoints
 
@@ -74,10 +97,6 @@ $$
 
 At normalized speed a run lasting $pR$ toward one remaining candidate catches it. The other candidates are at distance at most $2pR$ at the end. Iterating this estimate gives the displayed geometric sum. The bound grows with $n$, so a limiting argument with denser finite samples does not establish the theorem for curves.
 
-## Proof boundary
-
-The geometry still needs a global construction. The main tasks are to prove smooth embedded completions and realize the reshaping maps by physical trajectories with derivative control. The [inspection file](Inspect.v) displays the hypotheses of the formal theorems. Run the [reproduction commands](README.md#reproduce-and-inspect) to check them.
-
 ## The last straight approach
 
 Use $t=\tan(\theta/2)$ for the bearing $\theta$. The position at radius $r$ is $r(1-t^2,2t)/(1+t^2)$. In [StereoDef.v](StereoDef.v) the family named **cone** takes $t=(hx)^p$ with $0\le x\le1$ and $h>0$. This is a radial graph. It does not fill the interior of an angular sector.
@@ -105,6 +124,14 @@ For each fixed $0<v<1$, choose $p=\lceil 1/(1-v)\rceil$. [FarLanding.v](FarLandi
 - **far_exact_capture** gives $R_{\min}$ for each $M\ge1$ and $g>0$. Take any $R\ge R_{\min}$ and any finite family satisfying the projection conditions above with finite coordinate bounds through order $p+3$. One predetermined path catches every label by a common finite deadline.
 
 Both conclusions use [ExactBy](Consequences.v), including uniqueness of first contact time and impossibility of continued avoidance. The deadlines may vary with the family. The proof uses the fact that $x\mapsto x^p$ is onto the closed unit interval, so converting the interpolated radius to the landing parameter loses no labels.
+
+For example, take the single arc
+
+$$
+u\longmapsto \left(R+\frac{\sin(Nu)}{N},u\right),\qquad 0\le u\le1,\quad N\ge 1 .
+$$
+
+Here $M=g=1$ works for every frequency $N$. The slope in the first coordinate is bounded by one and the second-coordinate derivative is one. Each arc is smooth. The second derivative of the first coordinate can grow like $N$, yet for a fixed speed the **same range threshold** works for the entire sequence. This is an application of the general theorem. It gives one path per known arc, with no assertion that one path works simultaneously for all frequencies.
 
 The conditional theorem **geometry_of_far_placement** shows precisely what would suffice for arbitrary curves. For each family and $p$ one must obtain physical stages at arbitrarily large relative range with the same $M,g$, up to a common rotation and positive scaling. **FarPlacement is still unproved.** As in [Boundary.v](Boundary.v), a stage may already catch all labels. This implication alone gives no method to construct the stage.
 
@@ -151,3 +178,25 @@ $$
 $$
 
 [BackWait.v](BackWait.v) proves regularity before and after waiting. Finally **smooth_earlier** in [BackCompletion.v](BackCompletion.v) verifies agreement on both punctured sides and identifies the auxiliary point. It gives one smooth chart through the earlier hit. Its restriction to a sufficiently short closed interval is an embedded arc.
+
+## From local charts to a completed set
+
+A limiting output keeps its original label in [CompletedSeparation.v](CompletedSeparation.v). Taking limits of the noncontraction inequality shows that two distinct sources cannot have the same limiting output. In particular, a point added for a captured source cannot already be the output of any genuine survivor.
+
+For a regular ray, **complete_run** in [CompletedRun.v](CompletedRun.v) gives a physical stage for the full family. Its output set consists of all physical survivors and a finite list of auxiliary points without repetitions. Each source is represented, the range of every output is at least one after waiting, and each auxiliary point is witnessed by a sequence of actual survivors. The theorem makes no assumption that the enlarged set is a globally parametrized family of curves.
+
+For a surviving label, the three ordinary charts are [off the axis](OffAxis.v), [near the negative axis](BackOrdinary.v) and [ahead of the stop](FrontChart.v). [RegularMotion.v](RegularMotion.v) compares tangent speeds by taking a limit of the chord inequality. [OrdinaryMotion.v](OrdinaryMotion.v) combines the results. In particular **ordinary_family** proves that a whole finite family remains in the formal input class if the run strikes none of its labels. Only the physical trace needs to be safe, so a smooth extension beyond an endpoint may intersect the struck segment.
+
+## How the physical approximation is specified
+
+[LongRun.v](LongRun.v) fixes one regular direction and a threshold $T_0$ for which all terminal values $b$ are negative whenever $T>T_0$. The same data pair $(b_0,G)$ works for every such duration. Its injectivity follows by evaluating the common inverse formula at one sufficiently late time and applying separation to limiting outputs. This argument uses a wait to check separation. The actual long-run stage in **generic_long_run** ends before that wait.
+
+[Tracking.v](Tracking.v) requires the ideal arcs to parametrize the full image
+
+$$
+\left(-mG,\frac{m b_0}{1-V}\right),\qquad m>0.
+$$
+
+The scale and the arcs are fixed before the requested shear, shortening time, tolerance and minimum range. For a label at parameter $u$, the ideal output is the shear of the point at parameter $e^{-\tau}u$. If orientation is reversed, the same reversal is made on both sides of the comparison. The actual physical stage must transport each label of the completed long-run set to the matched point of an actual approximating arc. All labels must survive that stage, including auxiliary points used in the completion.
+
+**tracked_preparation** verifies that these data give the needed physical stage and the first-order comparison. This closes a logical loophole in using the weaker **Prepared** interface alone, which permits a stage to catch every label and leave the output unused. The existence of the tracked motion is part of **LongReshaping** and remains open. Once it is supplied, **robust_landing** uses one positive tolerance for the entire family. From there through first contact all steps are exact.

@@ -272,3 +272,41 @@ Check BackCompletion.smooth_earlier.
 Print Assumptions BackCompletion.smooth_earlier.
 Check BackCompletion.back_component.
 Print Assumptions BackCompletion.back_component.
+
+From Snitch Require BackOrdinary FrontRoot FrontChart OffAxis CompletedSeparation CompletedRun RegularMotion OrdinaryMotion LongRun RobustLanding Reduction.
+Check BackOrdinary.back_ordinary.
+Print Assumptions BackOrdinary.back_ordinary.
+Check FrontRoot.frontRoot_smooth.
+Print Assumptions FrontRoot.frontRoot_smooth.
+Check FrontChart.front_smooth.
+Print Assumptions FrontChart.front_smooth.
+Check OffAxis.off_axis_smooth.
+Print Assumptions OffAxis.off_axis_smooth.
+Check CompletedSeparation.completed_separation.
+Print Assumptions CompletedSeparation.completed_separation.
+Check CompletedRun.complete_run.
+Print Assumptions CompletedRun.complete_run.
+Check RegularMotion.tangent_comparison.
+Print Assumptions RegularMotion.tangent_comparison.
+Check OrdinaryMotion.ordinary_immersion.
+Print Assumptions OrdinaryMotion.ordinary_immersion.
+Check OrdinaryMotion.ordinary_family.
+Print Assumptions OrdinaryMotion.ordinary_family.
+Check LongRun.generic_long_run.
+Print Assumptions LongRun.generic_long_run.
+Check RobustLanding.robust_exact_capture.
+Print Assumptions RobustLanding.robust_exact_capture.
+Check Reduction.geometry_reduction.
+Print Assumptions Reduction.geometry_reduction.
+Check Reduction.smooth_curves_reduction.
+Print Assumptions Reduction.smooth_curves_reduction.
+
+From Snitch Require Tracking.
+Print CompletedRun.CompletedStage.
+Print Tracking.Profiles.
+Print Tracking.Tracks.
+Print Tracking.TrackedMotion.
+Check Tracking.tracked_preparation.
+Print Assumptions Tracking.tracked_preparation.
+Print Reduction.LoopSurgery.
+Print Reduction.LongReshaping.
