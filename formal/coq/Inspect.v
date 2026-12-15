@@ -170,3 +170,15 @@ Check FiniteLabels.finite_labels_deadline.
 Print Assumptions FiniteLabels.finite_labels_deadline.
 Check FiniteLabels.finite_set_capture.
 Print Assumptions FiniteLabels.finite_set_capture.
+
+From Snitch Require JetBounds DivideZero SegmentInverse GraphInverse StereoDef Stereo.
+Check JetBounds.sm_comp.
+Print Assumptions JetBounds.sm_comp.
+Check DivideZero.divide_zero_bound.
+Print Assumptions DivideZero.divide_zero_bound.
+Check SegmentInverse.unit_inverse.
+Print Assumptions SegmentInverse.unit_inverse.
+Check GraphInverse.straighten.
+Print Assumptions GraphInverse.straighten.
+Check Stereo.stereo_run_iff.
+Print Assumptions Stereo.stereo_run_iff.

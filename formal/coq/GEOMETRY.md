@@ -77,3 +77,12 @@ At normalized speed a run lasting $pR$ toward one remaining candidate catches it
 ## Proof boundary
 
 The geometry still needs a global construction. The main tasks are to choose suitable rays and prove smooth embedded completions, realize the reshaping maps by physical trajectories with derivative control, and justify the full high-order landing estimate. The [inspection file](Inspect.v) displays the hypotheses of the formal theorems. Run the [reproduction commands](README.md#reproduce-and-inspect) to check them.
+
+## The last straight approach
+
+Use $t=\tan(\theta/2)$ for the bearing $\theta$. The position at radius $r$ is $r(1-t^2,2t)/(1+t^2)$. In [StereoDef.v](StereoDef.v) the family named **cone** takes $t=(hx)^p$ with $0\le x\le1$ and $h>0$. This is a radial graph. It does not fill the interior of an angular sector.
+
+- [Stereo.v](Stereo.v) proves **stereo_run_iff**. A run for time $p$ from a graph with positive normalized radius $f(x)=1+xw(x)$ catches the initial label $x=0$. The output set is exactly the image of $0<x\le1$ in the signed chart.
+- [DivideZero.v](DivideZero.v) proves that the function $w$ can be chosen with bounds through order $j$ when $f$ has bounds through order $j+1$ and $f(0)=1$. This includes the value and derivatives at zero.
+- [JetBounds.v](JetBounds.v) supplies finite-order estimates for multiplication, reciprocals and composition. [SegmentInverse.v](SegmentInverse.v) verifies the derivative of the increasing inverse at both endpoints.
+- [GraphInverse.v](GraphInverse.v) proves **straighten**. At any positive integer order, every sufficiently small perturbation of $x\mapsto(x,0)$ through the origin lies on a graph within the requested tolerance after scaling by its horizontal endpoint.

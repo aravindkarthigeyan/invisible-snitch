@@ -185,7 +185,7 @@ The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a 
 
 ## Verification record
 
-A clean build compiled **86 source modules** with Coq 8.20.1 and OCaml 5.3.0. Recursive coqchk verification covered all 86 and their dependencies. The checker reported four foundational assumptions across the development.
+The reference environment uses Coq 8.20.1 and OCaml 5.3.0. The [automated check](../../.github/workflows/coq.yml) compiles every listed module and runs recursive coqchk verification on the entire development. The checker reported four foundational assumptions across the development.
 
 - Classical_Prop.classic
 - FunctionalExtensionality.functional_extensionality_dep

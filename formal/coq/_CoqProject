@@ -28,6 +28,7 @@ Complete.v
 Consequences.v
 Curved.v
 CutLimits.v
+DivideZero.v
 Earlier.v
 Euler.v
 EulerAlgebra.v
@@ -44,11 +45,13 @@ Flow.v
 Geometry.v
 GlobalInverse.v
 Glue.v
+GraphInverse.v
 Initial.v
 InitialLip.v
 Inspect.v
 InverseSmooth.v
 Iteration.v
+JetBounds.v
 Joint.v
 Label.v
 Main.v
@@ -66,6 +69,7 @@ RationalArc.v
 Reconstruct.v
 Scalars.v
 ScaleLimits.v
+SegmentInverse.v
 Sharper.v
 Shear.v
 SignedChart.v
@@ -76,6 +80,8 @@ SmallPDE.v
 SmoothWait.v
 Speed.v
 Stack.v
+Stereo.v
+StereoDef.v
 StraightRun.v
 Sweep.v
 SweepCore.v
