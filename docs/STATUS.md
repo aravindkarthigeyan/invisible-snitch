@@ -8,6 +8,12 @@ This would include the original circle conjecture and uncertainty between two co
 
 AI reviewers examined the geometric reduction and the smooth sweep. The [reading guide and checks](../paper/smooth-curves/) identify the approximation and exact-contact steps. The scripts test selected identities and sample a maneuver. The draft awaits independent human review.
 
+### What Coq verifies
+
+The [formal development](../formal/coq/) proves exact capture at every $0<v<1$ for sufficiently small graphs through the origin. It uses a modified analytic argument. At $V=1-1/p$, any prescribed relative time margin $\delta>0$ is possible for sufficiently small graphs, with deadline at most $p(1+\delta)$ and necessary time at least $p$.
+
+The [geometric proofs](../formal/coq/GEOMETRY.md) include the straight-run flow, a transverse cut with two distinct limiting endpoints, and an unconditional theorem for finite sets. They also give an explicit sufficient condition for capture using a finite list of motions. **Existence of the required preparation for arbitrary smooth curves is unproved here.** In particular, this work does not establish the all-speeds circle conjecture.
+
 ## Original circle results checked by AI referees and audits
 
 These results also await human review.

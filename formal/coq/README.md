@@ -1,8 +1,10 @@
-# A checked exact-capture theorem for small graphs
+# Exact capture in Coq
 
 **Coq 8.20.1 · 15 December 2026 · Analytic step complete**
 
 This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
+
+For the geometry, see [the first cut and finite maneuvers](GEOMETRY.md). The development also proves [exact capture for every finite set](FiniteLabels.v) at all speeds strictly between zero and one.
 
 **Start with [Analysis.v](Analysis.v), [Consequences.v](Consequences.v) and [Sharper.v](Sharper.v).** The following are checked theorem types. The proposition AnalysisStep is defined in [Main.v](Main.v).
 
@@ -179,11 +181,11 @@ Boundary.geometry_of_smooth_curves : SmoothCurves -> GeometryStep
 
 The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication.
 
-A genuinely constructive geometric argument still has to control transverse cutting and completion, the approximation of ideal shears by physical motion, the finite smooth reshaping and the high-order landing estimates. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
+The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a given transverse crossing. A full geometric argument still has to control the choice of cuts, global smooth completion, the approximation of ideal shears by physical motion, the finite smooth reshaping and the high-order landing estimates. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
 
 ## Verification record
 
-A clean build compiled **66 source modules** with Coq 8.20.1 and OCaml 5.3.0. Recursive coqchk verification succeeded on all 66 and their dependencies. The checker reported four foundational assumptions across the development.
+A clean build compiled **86 source modules** with Coq 8.20.1 and OCaml 5.3.0. Recursive coqchk verification covered all 86 and their dependencies. The checker reported four foundational assumptions across the development.
 
 - Classical_Prop.classic
 - FunctionalExtensionality.functional_extensionality_dep
@@ -203,7 +205,7 @@ make clean
 make -j5 verify
 ~~~
 
-A sequential build also works with make verify. The Makefile generates dependencies via coqdep, compiles the source with coqc, writes the inspection transcript to assumptions.txt and recursively checks all modules with coqchk. It does not download libraries. Generated files are ignored by Git.
+A sequential build also works with make verify. The Makefile generates dependencies via coqdep, compiles the source with coqc, writes the inspection transcript to assumptions.txt and recursively checks all modules with coqchk. It does not download libraries. The build also checks the module list against _CoqProject and compares the reported axioms with [foundations.txt](foundations.txt). This check targets the Coq 8.20.1 summary format. Generated files are ignored by Git.
 
 For a shorter interactive inspection after building, start coqtop with the logical prefix.
 
@@ -225,6 +227,11 @@ Check Sharper.every_speed_lip.
 Print Assumptions Sharper.every_speed_lip.
 Print Main.GeometryStep.
 Check Consequences.geometric_boundary.
+From Snitch Require FirstCut Maneuvers FiniteLabels.
+Check FirstCut.first_cut.
+Print Maneuvers.FiniteLanding.
+Check Maneuvers.finite_landing_capture.
+Check FiniteLabels.finite_set_capture.
 ~~~
 
 Inspect.v prints theorem types and foundational dependencies side by side. Read the **type** first. A premise in the type is invisible in the axiom list. The checker summary goes to coqchk.txt and the full inspection goes to assumptions.txt. The verification uses Coq's classical real-number library and functional extensionality. No domain-specific axiom is imported.

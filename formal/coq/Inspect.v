@@ -123,3 +123,50 @@ Check Boundary.geometry_of_smooth_curves.
 Print Assumptions Boundary.geometry_of_smooth_curves.
 Check Consequences.geometric_boundary.
 Print Assumptions Consequences.geometric_boundary.
+
+(** Physical run, cut, and a sufficient geometric criterion. *)
+From Snitch Require GlobalInverse SignedChart StraightRun SimilarStage
+  Prefix Waiting FirstCut CutLimits Earlier SmoothWait Flatten Maneuvers FiniteLabels.
+Print StraightRun.struck.
+Print StraightRun.survives.
+Print StraightRun.afterRun.
+Print FirstCut.CutLimit.
+Print Maneuvers.advance.
+Print Maneuvers.Lands.
+Print Maneuvers.FiniteLanding.
+Check GlobalInverse.Finv_lip.
+Print Assumptions GlobalInverse.Finv_lip.
+Check SignedChart.initial_chart.
+Print Assumptions SignedChart.initial_chart.
+Check Prefix.stage_compose.
+Print Assumptions Prefix.stage_compose.
+Check SimilarStage.stage_rotated_preimage.
+Print Assumptions SimilarStage.stage_rotated_preimage.
+Check StraightRun.straight_hit_iff.
+Print Assumptions StraightRun.straight_hit_iff.
+Check StraightRun.straight_endpoint_iff.
+Print Assumptions StraightRun.straight_endpoint_iff.
+Check StraightRun.straight_separation.
+Print Assumptions StraightRun.straight_separation.
+Check FirstCut.first_cut.
+Print Assumptions FirstCut.first_cut.
+Check FirstCut.half_speed_gap.
+Print Assumptions FirstCut.half_speed_gap.
+Check FirstCut.earlier_side_limit.
+Print Assumptions FirstCut.earlier_side_limit.
+Check SmoothWait.waiting_chart_smooth.
+Print Assumptions SmoothWait.waiting_chart_smooth.
+Check SmoothWait.waiting_chart_regular.
+Print Assumptions SmoothWait.waiting_chart_regular.
+Check Flatten.flatten_bearing.
+Print Assumptions Flatten.flatten_bearing.
+Check Maneuvers.finite_landing_capture.
+Print Assumptions Maneuvers.finite_landing_capture.
+Check Maneuvers.smooth_curves_of_finite_landing.
+Print Assumptions Maneuvers.smooth_curves_of_finite_landing.
+Check FiniteLabels.finite_capture_normalized.
+Print Assumptions FiniteLabels.finite_capture_normalized.
+Check FiniteLabels.finite_labels_deadline.
+Print Assumptions FiniteLabels.finite_labels_deadline.
+Check FiniteLabels.finite_set_capture.
+Print Assumptions FiniteLabels.finite_set_capture.

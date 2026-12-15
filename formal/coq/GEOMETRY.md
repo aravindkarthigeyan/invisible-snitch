@@ -1,0 +1,79 @@
+# What happens to the front during a straight run?
+
+The [smooth-curves draft](../../paper/smooth-curves/curves.tex) opens each loop by running to a transverse crossing and waiting. [FirstCut.v](FirstCut.v) proves a local version of that step. [Maneuvers.v](Maneuvers.v) gives a separate sufficient condition for exact capture in terms of explicit maps on sets of points.
+
+## A transverse stop creates two endpoints
+
+Take $p\ge 2$ an integer and $V=1-1/p$. Let the initial family contain a parametrized curve $(x(u),y(u))$ on a neighborhood of $t$ with
+
+$$
+x(t)=d>0,\qquad y(t)=0,\qquad y'(t)\ne 0 .
+$$
+
+Both coordinates must be differentiable at $t$. Run right for $T=d/(1-V)$, then stand still for $1/V$. Theorem **first_cut** proves all of the following for this one path.
+
+- The point starting at $(d,0)$ meets the pursuer for the first time at $T$.
+- Every candidate in the given family is either caught or ends the maneuver in the explicit survivor set, measured relative to the pursuer.
+- Sequences of actual surviving targets from the two sides of the crossing approach the points
+
+$$
+ E_\pm=(-V,\ \pm\sqrt{1-V^2}).
+$$
+
+- These points are distinct. Neither belongs to the actual survivor set after the wait. The squared distance between them is $4(1-V^2)$, giving the exact separation $\sqrt 3$ at speed $1/2$ in [the illustrated example](../../paper/smooth-curves/#a-ray-that-hits-the-boundary-three-times).
+
+The set can be enlarged by the two limit points to study the completed front. This never continues a captured target's trajectory past its collision. The statement is local and permits unrelated crossings on the same ray. Choosing a ray and proving that the whole completion is an embedded smooth arc are additional tasks.
+
+### Why the stop time matters
+
+Write $\rho=\sqrt{x^2+y^2}$. For $y\ne0$ put
+
+$$
+ A=|y|^{1/p}(\rho+x)^V,\qquad B=x+V\rho-(1-V^2)T .
+$$
+
+At the stopping crossing the transverse derivative gives $|x-d|\le L|y|$ locally. Consequently $B=O(|y|)$ and $B/A\to0$. In [ScaleLimits.v](ScaleLimits.v) the small-scale limits follow from integer powers on the punctured domain. [TransverseSides.v](TransverseSides.v) supplies sequences with each sign. [ChartLimit.v](ChartLimit.v) proves the directional limit. Before the wait, the range goes to zero. Adding one unit of range preserves direction and gives the two points above.
+
+If the run instead continues past this crossing, $T>d/(1-V)$, the limits from the two sides coincide. [Earlier.v](Earlier.v) and **earlier_side_limit** prove that after adding one unit of range the common point is
+
+$$
+ \left(\frac{(1+V)d-(1-V^2)T}{1-V}-1,\ 0\right).
+$$
+
+This establishes continuity at the earlier crossing. Smooth regularity in the signed odd-root parameter remains open. At the stopping crossing [SmoothWait.v](SmoothWait.v) verifies smoothness and a nonzero tangent **given** smooth extensions of $A$ and $B/A$ and a positive derivative of the extended $A$ at its zero. Deriving these extensions from the original curve is still required.
+
+## From a list of maneuvers to exact capture
+
+[Curves, pages 2–3](../../paper/smooth-curves/curves.pdf) give a formula for the straight flow. The Coq proof handles an arbitrary initial set, arbitrary nonnegative duration and either sign of the transverse coordinate.
+
+| Step | Checked result |
+|---|---|
+| [StraightRun.v](StraightRun.v) | A rightward run catches exactly the points with $y=0$ and $0\le x\le(1-V)T$. Every other point has the unique relative endpoint runEnd. Distances between survivors cannot decrease. |
+| [GlobalInverse.v](GlobalInverse.v) and [SignedChart.v](SignedChart.v) | The scalar chart has a globally defined positive inverse, including negative values of $B/A$. The initial signed coordinates recover the original point exactly. |
+| [Waiting.v](Waiting.v) | A wait of length $T$ adds $VT$ to each positive range. The map is injective and does not decrease separation. |
+| [Prefix.v](Prefix.v) and [SimilarStage.v](SimilarStage.v) | Stages compose with additive durations. Direction changes, common scaling and the target derivative at internal joins are checked. |
+| [Flatten.v](Flatten.v) | Given a positive polar graph with bounds $B$ through order $j$, waiting $2B/(V\varepsilon)$ and rescaling makes the normalized radius differ from one by at most $\varepsilon$ through that order. The positive interpolating graph is an input. |
+
+In Maneuvers.v a move is either a unit-speed run in direction $(c,d)$ for time $T$ or a wait for $T$. Validity requires $T\ge0$ and unit direction for runs. The function **positions** updates the set of relative offsets by the explicit formulas. The predicate **Lands** asks whether the resulting set lies in a rotated, positively scaled copy of a sufficiently small graph. It contains no assumed target trajectories or successful pursuit paths.
+
+For each $\delta>0$, **finite_landing_capture** gives a threshold depending on $p,\delta$. If a valid list of total duration $L$ lands on such a graph at scale $s>0$, one path catches the initial set for every prescribed $0<v\le V$ with deadline at most
+
+$$
+ \frac{V}{v}\bigl(L+s p(1+\delta)\bigr).
+$$
+
+The path is retimed for the prescribed speed. The final sweep is the [checked analytic construction](README.md). The condition that would suffice for all curves is called **FiniteLanding**. No proof is given that every allowed family admits such a list. The paper also uses continuously turning paths. Replacing those by finitely many straight motions would require a stability argument in the appropriate derivatives. One can instead work directly with the more general Stage interface.
+
+## An unconditional result for finite sets
+
+[FiniteLabels.v](FiniteLabels.v) proves **finite_set_capture** for every finite set of starting points and every $0<v<1$. For $n$ points at distance at most $R$ from the origin, choose $p=\lceil 1/(1-v)\rceil$ and $V=1-1/p$. The checked bound in **finite_labels_deadline** is
+
+$$
+ T=\frac{V}{v}\,pR\,\frac{(2p)^n-1}{2p-1}.
+$$
+
+At normalized speed a run lasting $pR$ toward one remaining candidate catches it. The other candidates are at distance at most $2pR$ at the end. Iterating this estimate gives the displayed geometric sum. The bound grows with $n$, so a limiting argument with denser finite samples does not establish the theorem for curves.
+
+## Proof boundary
+
+The geometry still needs a global construction. The main tasks are to choose suitable rays and prove smooth embedded completions, realize the reshaping maps by physical trajectories with derivative control, and justify the full high-order landing estimate. The [inspection file](Inspect.v) displays the hypotheses of the formal theorems. Run the [reproduction commands](README.md#reproduce-and-inspect) to check them.

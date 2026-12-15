@@ -24,6 +24,12 @@ The [earlier circle paper](../snitch.pdf) gives a concrete deadline of $13.1d$ w
 
 The example on page 12 starts with $(4\cos s,\sin s+8\cos^2 s)$ at speed $v=1/2$. Waiting at the origin would leave all three highlighted candidates on the same ray. Instead, Harry runs to the first contact and then waits for two time units. The two sides of the cut now have limiting endpoints $\sqrt{3}$ apart. The other two candidates survive.
 
+## Machine-checked results
+
+The [Coq development](../../formal/coq/) proves the sweep lemma on pages 9–11 by a modified transport argument. It permits a Lipschitz highest derivative in place of one more continuous derivative. At speed $V=1-1/p$, the deadline can be made as close to $p$ as desired by shrinking the permitted graph size.
+
+[FirstCut.v](../../formal/coq/FirstCut.v) proves that the two sides of a transverse stop give distinct limiting endpoints after the wait, including the $\sqrt{3}$ gap above. [The geometry guide](../../formal/coq/GEOMETRY.md) distinguishes this local statement from the remaining global proof.
+
 ## Where to check the argument
 
 | Pages | Question | Step to inspect |
@@ -49,6 +55,12 @@ python example.py
 - [check_identities.py](check_identities.py) checks the straight-run derivatives, the turn and selected sweep identities using SymPy.
 - [example.py](example.py) regenerates both figure formats. Rerun pdfLaTeX to include a regenerated figure in the paper.
 
-These checks cover selected calculations. The continuum guarantee depends on the analysis in the draft.
+The scripts cover selected calculations. To rebuild the formal results from this directory, run the following with Coq 8.20.1 and GNU Make.
+
+~~~sh
+make -C ../../formal/coq -j4 verify
+~~~
+
+The universal smooth-curves claim still depends on the geometric construction in the draft.
 
 The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

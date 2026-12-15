@@ -40,6 +40,8 @@ Harry first catches the nearest candidate on the ray and waits. This opens the l
 
 The proposed result covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
 
+**[Machine-checked results in Coq](formal/coq/)** cover the final sweep for sufficiently small graphs, the two limiting endpoints at a transverse cut, and exact capture from any finite set of starting points. The global construction for arbitrary curves remains open in the formalization.
+
 ## The original circle result
 
 > **Theorem.** If $v \le 5.8\cdot 10^{-3}$, then for every vision radius $\varepsilon \in (0, d)$ there is an explicit path, fixed in advance and of speed at most 1, along which every starting direction is seen by time $13.1\,d$.
@@ -88,6 +90,7 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 | Path | What it is |
 |---|---|
 | [`paper/smooth-curves/`](paper/smooth-curves/) | Research draft on exact capture for smooth curves, with its source, illustrated example and reproducible checks. |
+| [formal/coq/](formal/coq/) | Coq proofs, [geometric results](formal/coq/GEOMETRY.md) and reproducible kernel checks. |
 | [`paper/readable/snitch-readable.pdf`](paper/readable/snitch-readable.pdf) | The readable 42-page standalone proof that some $v_0 > 0$ works, with pictures and no computer step. Sources and figure scripts are in the same folder. |
 | [`paper/snitch.pdf`](paper/snitch.pdf) | The explicit 50-page standalone paper proving the theorem and corollary with $v_0 = 5.8\cdot10^{-3}$. |
 | [`paper/verify_constants.py`](paper/verify_constants.py) | Checks all 218 numerical conditions the proof relies on, in 50-digit arithmetic. |
@@ -99,6 +102,12 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 | [`docs/`](docs) | The proof overview and the status of every claim. |
 
 ## Check it yourself
+
+With Coq 8.20.1, its standard library and GNU Make installed, run the [formal proofs](formal/coq/#reproduce-and-inspect) from the repository root.
+
+~~~sh
+make -C formal/coq -j4 verify
+~~~
 
 The [smooth-curve checks](paper/smooth-curves/#reproduce-the-checks) cover the shear maneuver, algebraic identities and the three-crossing example. The commands below check the original circle paper.
 
@@ -114,7 +123,7 @@ To rebuild the two circle papers, run `pdflatex snitch.tex` twice in `paper/`, o
 
 ## Review status
 
-- **Smooth curves.** AI reviewers checked the geometric construction and the final sweep. The proposed all-speeds result still needs human review. The example and numerical tests cover individual steps.
+- **Smooth curves.** The small-graph sweep has a machine-checked proof. The full geometric reduction still needs formalization and the all-speeds draft awaits independent human review.
 - **Original circle papers.** The explicit paper received two referee passes per piece and two end-to-end AI audits. The readable version received two AI referee passes and one audit. The explicit bound depends on 218 numerical conditions, several with margins below 0.1%.
 - **Simulation.** The circle simulation illustrates the older strategy beyond its proven speed range. It does not implement the smooth-curve construction.
 
