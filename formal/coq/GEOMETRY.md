@@ -52,7 +52,7 @@ This establishes continuity at the earlier crossing. Smooth regularity in the si
 | [GlobalInverse.v](GlobalInverse.v) and [SignedChart.v](SignedChart.v) | The scalar chart has a globally defined positive inverse, including negative values of $B/A$. The initial signed coordinates recover the original point exactly. |
 | [Waiting.v](Waiting.v) | A wait of length $T$ adds $VT$ to each positive range. The map is injective and does not decrease separation. |
 | [Prefix.v](Prefix.v) and [SimilarStage.v](SimilarStage.v) | Stages compose with additive durations. Direction changes, common scaling and the target derivative at internal joins are checked. |
-| [Flatten.v](Flatten.v) | Given a positive polar graph with bounds $B$ through order $j$, waiting $2B/(V\varepsilon)$ and rescaling makes the normalized radius differ from one by at most $\varepsilon$ through that order. The positive interpolating graph is an input. |
+| [Flatten.v](Flatten.v) | Given a positive polar graph with bounds $B$ through order $j$, waiting $2B/(V\varepsilon)$ and rescaling makes the normalized radius differ from one by at most $\varepsilon$ through that order. The positive interpolating graph is constructed in [RadialGlue.v](RadialGlue.v). |
 
 In Maneuvers.v a move is either a unit-speed run in direction $(c,d)$ for time $T$ or a wait for $T$. Validity requires $T\ge0$ and unit direction for runs. The function **positions** updates the set of relative offsets by the explicit formulas. The predicate **Lands** asks whether the resulting set lies in a rotated, positively scaled copy of a sufficiently small graph. It contains no assumed target trajectories or successful pursuit paths.
 
@@ -76,7 +76,7 @@ At normalized speed a run lasting $pR$ toward one remaining candidate catches it
 
 ## Proof boundary
 
-The geometry still needs a global construction. The main tasks are to choose suitable rays and prove smooth embedded completions, realize the reshaping maps by physical trajectories with derivative control, and justify the full high-order landing estimate. The [inspection file](Inspect.v) displays the hypotheses of the formal theorems. Run the [reproduction commands](README.md#reproduce-and-inspect) to check them.
+The geometry still needs a global construction. The main tasks are to choose suitable rays and prove smooth embedded completions, realize the reshaping maps by physical trajectories with derivative control, and put the surviving front in a configuration to which the projection theorem applies. The [inspection file](Inspect.v) displays the hypotheses of the formal theorems. Run the [reproduction commands](README.md#reproduce-and-inspect) to check them.
 
 ## The last straight approach
 
@@ -86,3 +86,13 @@ Use $t=\tan(\theta/2)$ for the bearing $\theta$. The position at radius $r$ is $
 - [DivideZero.v](DivideZero.v) proves that the function $w$ can be chosen with bounds through order $j$ when $f$ has bounds through order $j+1$ and $f(0)=1$. This includes the value and derivatives at zero.
 - [JetBounds.v](JetBounds.v) supplies finite-order estimates for multiplication, reciprocals and composition. [SegmentInverse.v](SegmentInverse.v) verifies the derivative of the increasing inverse at both endpoints.
 - [GraphInverse.v](GraphInverse.v) proves **straighten**. At any positive integer order, every sufficiently small perturbation of $x\mapsto(x,0)$ through the origin lies on a graph within the requested tolerance after scaling by its horizontal endpoint.
+- [LandingBounds.v](LandingBounds.v) proves simultaneous bounds on the amplitude and the regularized ratio that enters the inverse chart. [LandingRate.v](LandingRate.v) and [LandingChart.v](LandingChart.v) transfer them through the inverse and rotation. The derivative estimates include $x=0$.
+- [Landing.v](Landing.v) proves **narrow_landing**. For every integer $p\ge2$ and every tolerance $\varepsilon>0$ there is $H>0$ such that **every** cone with $0<h\le H$ and positive radius having finite bounds through order $p+3$ can be prepared for the sweep. The width is chosen before the radius or its derivative bounds.
+
+To see why that quantifier order works, let $B$ bound the radius and its derivatives, including order zero. First add $2B/h^2$ to every radius by waiting and normalize by the new radius at zero. The result differs from one by at most $h^2$ through order $p+3$. Dividing the difference by $x$ costs one derivative. In the straight-run chart the extra factor $1/h$ then leaves an error bounded by a constant times $h$ through order $p+2$. The proof uses the continuous extension for estimates and the actual set of uncaught labels for the physical stage.
+
+## From separated projections to radial graphs
+
+[FarArcs.v](FarArcs.v) proves **far_projection** for finitely many parametrized arcs $(R+X(u),Y(u))$ with $0\le u\le1$. Suppose all offsets and their first derivatives have absolute value at most $M$, that $Y'\ge g>0$, and that the closed vertical ranges of different arcs are separated by at least $g$. There is a distance threshold depending only on $M,g$ and the requested bearing width. At every larger distance, the true bearings can serve as disjoint graph coordinates after a common rotation.
+
+[Bearing.v](Bearing.v) bounds the errors for the half-angle tangent and its derivative. [RotateBearing.v](RotateBearing.v) moves all bearings into the requested positive interval. [PolarSmooth.v](PolarSmooth.v) controls the range and [ArcGraph.v](ArcGraph.v) changes parameters by an increasing inverse. Finally **glue_radii** in [RadialGlue.v](RadialGlue.v) gives one positive radius agreeing with every piece, including both endpoints. The pieces may use different higher derivative bounds. Every added point is auxiliary, so a successful path for the enlarged graph suffices for the original family.

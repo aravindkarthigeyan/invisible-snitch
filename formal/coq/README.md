@@ -4,7 +4,7 @@
 
 This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
 
-For the geometry, see [the first cut and finite maneuvers](GEOMETRY.md). The development also proves [exact capture for every finite set](FiniteLabels.v) at all speeds strictly between zero and one.
+For the geometry, see [the first cut, finite maneuvers and landing](GEOMETRY.md). The development also proves [exact capture for every finite set](FiniteLabels.v) at all speeds strictly between zero and one.
 
 **Start with [Analysis.v](Analysis.v), [Consequences.v](Consequences.v) and [Sharper.v](Sharper.v).** The following are checked theorem types. The proposition AnalysisStep is defined in [Main.v](Main.v).
 
@@ -181,7 +181,7 @@ Boundary.geometry_of_smooth_curves : SmoothCurves -> GeometryStep
 
 The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication.
 
-The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a given transverse crossing. A full geometric argument still has to control the choice of cuts, global smooth completion, the approximation of ideal shears by physical motion, the finite smooth reshaping and the high-order landing estimates. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
+The [local cut theorem](FirstCut.v) establishes the two limiting endpoints at a given transverse crossing. A full geometric argument still has to control the choice of cuts, global smooth completion, the approximation of ideal shears by physical motion, and the finite smooth reshaping. [Landing.v](Landing.v) proves the high-order landing estimate and the physical preparation for a sufficiently narrow radial graph. Shear.v checks some ideal maps. Geometry.v and ChartMotion.v check straight-run identities. These pieces leave open the simultaneous treatment of arbitrary components. This is a gap in the formalization and supplies no counterexample to the paper.
 
 ## Verification record
 

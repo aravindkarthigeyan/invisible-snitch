@@ -2,11 +2,13 @@
 Algebra.v
 Analysis.v
 AnalysisBase.v
+ArcGraph.v
 Average.v
 AverageCore.v
 AverageDef.v
 AverageEuler.v
 Axis.v
+Bearing.v
 Boundary.v
 Bridge.v
 Chain.v
@@ -36,6 +38,7 @@ EulerProduct.v
 EulerTower.v
 EulerTransport.v
 Evolution.v
+FarArcs.v
 FastSweep.v
 FiniteLabels.v
 FirstCut.v
@@ -54,6 +57,10 @@ Iteration.v
 JetBounds.v
 Joint.v
 Label.v
+Landing.v
+LandingBounds.v
+LandingChart.v
+LandingRate.v
 Main.v
 Maneuvers.v
 Means.v
@@ -62,11 +69,14 @@ Mixed.v
 Model.v
 Nonlinear.v
 Offset.v
+PolarSmooth.v
 PowerMean.v
 Prefix.v
 Quotient.v
+RadialGlue.v
 RationalArc.v
 Reconstruct.v
+RotateBearing.v
 Scalars.v
 ScaleLimits.v
 SegmentInverse.v

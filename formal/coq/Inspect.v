@@ -182,3 +182,23 @@ Check GraphInverse.straighten.
 Print Assumptions GraphInverse.straighten.
 Check Stereo.stereo_run_iff.
 Print Assumptions Stereo.stereo_run_iff.
+
+From Snitch Require LandingRate LandingChart LandingBounds Landing ArcGraph RadialGlue Bearing RotateBearing PolarSmooth FarArcs.
+Check LandingBounds.landing_bounds.
+Print Assumptions LandingBounds.landing_bounds.
+Check LandingChart.landing_chart.
+Print Assumptions LandingChart.landing_chart.
+Check Landing.narrow_landing.
+Print Assumptions Landing.narrow_landing.
+Check ArcGraph.arc_graph_full.
+Print Assumptions ArcGraph.arc_graph_full.
+Check RadialGlue.glue_radii.
+Print Assumptions RadialGlue.glue_radii.
+Check Bearing.bearing_estimates.
+Print Assumptions Bearing.bearing_estimates.
+Check RotateBearing.shifted_t_gap.
+Print Assumptions RotateBearing.shifted_t_gap.
+Check PolarSmooth.polar_smooth.
+Print Assumptions PolarSmooth.polar_smooth.
+Check FarArcs.far_projection.
+Print Assumptions FarArcs.far_projection.
