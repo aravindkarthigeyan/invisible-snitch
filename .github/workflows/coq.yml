@@ -1,0 +1,33 @@
+name: Check Coq proofs
+
+on:
+  push:
+    paths:
+      - 'formal/coq/**'
+      - '.github/workflows/coq.yml'
+  pull_request:
+    paths:
+      - 'formal/coq/**'
+      - '.github/workflows/coq.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    container: debian:trixie-slim
+    timeout-minutes: 25
+    steps:
+      - name: Install Coq and build tools
+        run: |
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates git make diffutils coq
+          coqc --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: formal/coq
+      - name: Compile and check every module
+        run: make -C formal/coq -j2 verify
