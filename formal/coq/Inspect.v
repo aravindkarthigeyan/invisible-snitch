@@ -324,3 +324,15 @@ Check PowerParameters.power_interval.
 Print Assumptions PowerParameters.power_interval.
 Check PowerParameters.transverse_power.
 Print Assumptions PowerParameters.transverse_power.
+
+From Snitch Require Unwrap EndpointChart Intrinsic ArcParameters.
+Check Unwrap.unwrap_loop.
+Print Assumptions Unwrap.unwrap_loop.
+Check EndpointChart.endpoint_chart.
+Print Assumptions EndpointChart.endpoint_chart.
+Check Intrinsic.intrinsic_transverse.
+Print Assumptions Intrinsic.intrinsic_transverse.
+Check Intrinsic.intrinsic_interior.
+Print Assumptions Intrinsic.intrinsic_interior.
+Check ArcParameters.arc_parameters.
+Print Assumptions ArcParameters.arc_parameters.

@@ -4,6 +4,7 @@ AlignRay.v
 Analysis.v
 AnalysisBase.v
 ArcGraph.v
+ArcParameters.v
 ArcStability.v
 Average.v
 AverageCore.v
@@ -47,6 +48,7 @@ CutLimits.v
 DivideInterior.v
 DivideZero.v
 Earlier.v
+EndpointChart.v
 Euler.v
 EulerAlgebra.v
 EulerProduct.v
@@ -73,6 +75,7 @@ GraphInverse.v
 Initial.v
 InitialLip.v
 Inspect.v
+Intrinsic.v
 InverseSmooth.v
 Iteration.v
 JetBounds.v
@@ -145,4 +148,5 @@ Transform.v
 Transverse.v
 TransverseSides.v
 Uniqueness.v
+Unwrap.v
 Waiting.v
