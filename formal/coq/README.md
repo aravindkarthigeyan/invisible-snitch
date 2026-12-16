@@ -1,6 +1,6 @@
 # Exact capture in Coq
 
-**Coq 8.20.1 · 15 December 2026 · Analytic step complete · Two geometric obligations open**
+**Coq 8.20.1 · 15 December 2026 · Analytic step and loop surgery complete · Final turn estimates pending**
 
 This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
 

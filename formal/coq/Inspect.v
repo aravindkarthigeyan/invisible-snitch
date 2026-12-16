@@ -390,3 +390,23 @@ Check Reshape.physical_reshaping.
 Print Assumptions Reshape.physical_reshaping.
 Check Reshape.smooth_curves_of_motions.
 Print Assumptions Reshape.smooth_curves_of_motions.
+
+From Snitch Require DensityDef Bernstein Density TensorHamiltonian TensorBox TensorLift TensorDensity WideGraph TensorCutoff GraphIsolation ShortenExtension Shortening CriticalLimits CriticalBounds TurnData TurnFields TurnOutput TurnRegular StraightTurnProof TurnCancellation TurnLaw TurnLimits TurnScaled TurnMean TurnAssembly TurnStretch SwapBalancing SwapKicks.
+Check Density.dbox_approx.
+Print Assumptions Density.dbox_approx.
+Check ShortenExtension.smooth_shorten_extension.
+Print Assumptions ShortenExtension.smooth_shorten_extension.
+Check TensorDensity.extension_polynomials.
+Print Assumptions TensorDensity.extension_polynomials.
+Check Shortening.finite_shortening.
+Print Assumptions Shortening.finite_shortening.
+Check CriticalBounds.critical_close.
+Print Assumptions CriticalBounds.critical_close.
+Check StraightTurnProof.straight_turn.
+Print Assumptions StraightTurnProof.straight_turn.
+Check TurnCancellation.straight_turn_cancellation.
+Print Assumptions TurnCancellation.straight_turn_cancellation.
+Check SwapBalancing.swap_balancing.
+Print Assumptions SwapBalancing.swap_balancing.
+Check SwapKicks.swap_kicks.
+Print Assumptions SwapKicks.swap_kicks.

@@ -236,7 +236,7 @@ Its derivative is positive in the interior. Both endpoint approaches have order 
 
 ## Physical and polynomial approximations
 
-[Reshape.v](Reshape.v) gives a more detailed reduction. Each of the three premises needs a proof.
+[Reshape.v](Reshape.v) gives a more detailed reduction. [Shortening.v](Shortening.v) proves the third premise. [SwapBalancing.v](SwapBalancing.v) and [SwapKicks.v](SwapKicks.v) reduce the other two to a shared turn and stretch operation.
 
 ~~~coq
 Theorem smooth_curves_of_motions :
@@ -249,3 +249,7 @@ Theorem smooth_curves_of_motions :
 - [FrameShift.v](FrameShift.v) realizes translations by changing the reference center. [WordComposition.v](WordComposition.v) composes admissible paths and keeps track of scales, rotations and each surviving label.
 
 First choose the reference arcs, then the ideal word at half the requested error. The physical approximation of that word sets an input tolerance and minimum range. Only then choose the long-run duration. **physical_reshaping** checks these quantifiers and follows the same labels through both stages, including any reversed parametrizations.
+
+[ShortenExtension.v](ShortenExtension.v) constructs a Hamiltonian on the entire plane from local graphs and rectangular cutoffs. [TensorDensity.v](TensorDensity.v) obtains the polynomial approximation by approximating one-dimensional factors through their third derivatives. The resulting bound on the lifted field is independent of the accuracy requested later.
+
+[StraightTurnProof.v](StraightTurnProof.v) replaces the rotating turn in the manuscript with a single straight run. [TurnCancellation.v](TurnCancellation.v) proves exact transverse cancellation to second order at the center. The scaled estimates must also control the neighboring labels.
