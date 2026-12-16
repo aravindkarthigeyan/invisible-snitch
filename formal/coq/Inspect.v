@@ -372,3 +372,21 @@ Check LongBounds.launch_decay.
 Print Assumptions LongBounds.launch_decay.
 Check HamStep.polynomial_splitting.
 Print Assumptions HamStep.polynomial_splitting.
+
+From Snitch Require HamIteration HamJet HamJetNear HamStability HamTracking ShortenCurve ShortenJets ShortenIdeal FrameShift ProfileLaunch StretchData AxialStretch CriticalRun Reshape.
+Check HamTracking.track_hamiltonian.
+Print Assumptions HamTracking.track_hamiltonian.
+Check ShortenIdeal.ideal_shortening.
+Print Assumptions ShortenIdeal.ideal_shortening.
+Check FrameShift.shift_realized.
+Print Assumptions FrameShift.shift_realized.
+Check ProfileLaunch.profile_launch_close.
+Print Assumptions ProfileLaunch.profile_launch_close.
+Check AxialStretch.physical_axial_stretch.
+Print Assumptions AxialStretch.physical_axial_stretch.
+Check CriticalRun.critical_survives.
+Print Assumptions CriticalRun.critical_survives.
+Check Reshape.physical_reshaping.
+Print Assumptions Reshape.physical_reshaping.
+Check Reshape.smooth_curves_of_motions.
+Print Assumptions Reshape.smooth_curves_of_motions.

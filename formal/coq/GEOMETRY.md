@@ -233,3 +233,19 @@ Its derivative is positive in the interior. Both endpoint approaches have order 
 [LoopOpening.v](LoopOpening.v) proves global coverage and injectivity. Both endpoints have the same source label, so the proof uses their explicit positive gap as well as separation for distinct labels.
 
 [Surgery.v](Surgery.v) inducts over a tagged decomposition with a complementary family. In each recursive call the same ambient ray and separation estimates remain available. The count drops by one if the selected point belongs to a loop in the current subfamily and stays unchanged otherwise. The selected point belongs to a marked loop in the full family. This proves **loop_surgery** for exactly the proposition in [Reduction.v](Reduction.v).
+
+## Physical and polynomial approximations
+
+[Reshape.v](Reshape.v) gives a more detailed reduction. Each of the three premises needs a proof.
+
+~~~coq
+Theorem smooth_curves_of_motions :
+    Balancing -> KickMotions -> ApproximateShortening -> SmoothCurves.
+~~~
+
+- [ProfileLaunch.v](ProfileLaunch.v) gives uniform first-derivative control of the actual long-run data. Balancing asks to recover the fixed reference shape at arbitrarily large relative range.
+- [CriticalRun.v](CriticalRun.v) solves an equal-speed straight run exactly. [AxialStretch.v](AxialStretch.v) realizes the axial stretch with uniform first-derivative control even for unbounded stretch factors.
+- [HamDecomp.v](HamDecomp.v) splits a polynomial Hamiltonian into powers of linear forms. [HamTracking.v](HamTracking.v) controls accumulation of errors on positions and tangent vectors. [ShortenIdeal.v](ShortenIdeal.v) uses a polynomial approximation hypothesis on the original arcs to obtain one finite word for the entire family.
+- [FrameShift.v](FrameShift.v) realizes translations by changing the reference center. [WordComposition.v](WordComposition.v) composes admissible paths and keeps track of scales, rotations and each surviving label.
+
+First choose the reference arcs, then the ideal word at half the requested error. The physical approximation of that word sets an input tolerance and minimum range. Only then choose the long-run duration. **physical_reshaping** checks these quantifiers and follows the same labels through both stages, including any reversed parametrizations.

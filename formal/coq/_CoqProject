@@ -12,6 +12,7 @@ Average.v
 AverageCore.v
 AverageDef.v
 AverageEuler.v
+AxialStretch.v
 Axis.v
 BackChart.v
 BackCompletion.v
@@ -42,6 +43,7 @@ Complete.v
 CompletedRun.v
 CompletedSeparation.v
 Consequences.v
+CriticalRun.v
 CriticalValues.v
 CrossingInverse.v
 Curved.v
@@ -68,6 +70,7 @@ Flatten.v
 Flow.v
 FrameBounds.v
 FrameDef.v
+FrameShift.v
 FrontChart.v
 FrontRoot.v
 GenericAxis.v
@@ -76,7 +79,12 @@ GlobalInverse.v
 Glue.v
 GraphInverse.v
 HamDecomp.v
+HamIteration.v
+HamJet.v
+HamJetNear.v
+HamStability.v
 HamStep.v
+HamTracking.v
 Initial.v
 InitialLip.v
 Inspect.v
@@ -117,6 +125,7 @@ PowerMean.v
 PowerParameters.v
 Prefix.v
 ProfileArc.v
+ProfileLaunch.v
 ProfileList.v
 Quotient.v
 RadialGlue.v
@@ -128,6 +137,7 @@ RaySlope.v
 Reconstruct.v
 Reduction.v
 RegularMotion.v
+Reshape.v
 RobustLanding.v
 RotateBearing.v
 RotateFamily.v
@@ -138,6 +148,9 @@ Sharper.v
 Shear.v
 ShearShorten.v
 Shorten.v
+ShortenCurve.v
+ShortenIdeal.v
+ShortenJets.v
 SignedChart.v
 SimilarStage.v
 Similarity.v
@@ -153,6 +166,7 @@ StopCompletion.v
 StopParam.v
 StopScale.v
 StraightRun.v
+StretchData.v
 Surgery.v
 SurgeryArc.v
 SurgeryMotion.v
