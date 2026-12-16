@@ -2,6 +2,12 @@
 
 Can one path catch an invisible target that always runs directly away? Harry knows its speed and the set of possible starting points. He has to choose his entire path before he starts.
 
+[![One path, every start. A gold path sweeps a spiral of fleeing targets. Open the interactive atlas.](docs/images/pursuit-atlas.svg)](https://aravindkarthigeyan.com/invisible-snitch/viz/atlas.html)
+
+**[Explore the interactive atlas](https://aravindkarthigeyan.com/invisible-snitch/viz/atlas.html)** · [Go straight to exact capture](https://aravindkarthigeyan.com/invisible-snitch/viz/atlas.html#capture) · [Offline file](viz/atlas.html)
+
+Pick a point on the spiral, switch to **Space–time** and watch its path meet the pursuer’s. The five studies use different starting sets. The spiral shows a numerical example. The two-run example has a [proved deadline of $79/31$](formal/coq/Curved.v).
+
 | Where can the Snitch start? | What the argument gives | Read it |
 |---|---|---|
 | On a circle of known radius $d$ | Exact capture by $13.1d$ for $v\le 0.0058$ | [Illustrated proof](paper/readable/snitch-readable.pdf) · [Explicit bound](paper/snitch.pdf) |
@@ -97,7 +103,8 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 | [`record/short-paper-v1.pdf`](record/short-paper-v1.pdf) | The first version of the short paper (43 pages, $v_0 = 6\cdot10^{-5}$). Version 2 sharpened three estimates (tilts, near pairs, far pairs and length) to reach $5.8\cdot10^{-3}$. |
 | [`record/research-record.pdf`](record/research-record.pdf) | The full 163-page research record. It covers everything else that was found: weaker theorems for $\varepsilon>0$, lower bounds on the capture time, conditional results up to $v \approx 0.47$, refuted conjectures, and numerics. |
 | [`record/reports/`](record/reports) | The research reports, referee reports and audits behind the record (the readable version's are `referee-streamlined.md`, `referee-human-*.md` and `audit-human-rev.md`). |
-| [`viz/index.html`](viz/index.html) | The interactive simulation. |
+| [`viz/atlas.html`](viz/atlas.html) | Five interactive studies with proof links. Download this one file to run the atlas offline. |
+| [`viz/index.html`](viz/index.html) | The original circle simulation. |
 | [`numerics/`](numerics) | A standalone simulation of the path, the deep-scale endgame experiments, and the constant-optimisation scripts. |
 | [`docs/`](docs) | The proof overview and the status of every claim. |
 
@@ -108,6 +115,8 @@ With Coq 8.20.1, its standard library and GNU Make installed, run the [formal pr
 ~~~sh
 make -C formal/coq -j4 verify
 ~~~
+
+Run `node viz/check_atlas.cjs` to check the five numerical models in the atlas. This uses only Node.js and reads the same functions that draw the diagrams.
 
 The [smooth-curve checks](paper/smooth-curves/#reproduce-the-checks) cover the shear maneuver, algebraic identities and the three-crossing example. The commands below check the original circle paper.
 
