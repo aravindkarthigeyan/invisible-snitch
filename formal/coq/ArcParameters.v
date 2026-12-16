@@ -59,10 +59,11 @@ Record ArcPower p T (P:Path) l r (q:R->R) L U : Prop := {
         forall x,0<x<1 -> Y P (q x)=(x-t)^(2*p-1)*h x
 }.
 
-Theorem arc_parameters p (hp:(2<=p)%nat) T (ht:0<=T)
+Theorem arc_parameters_in p (hp:(2<=p)%nat) T (ht:0<=T)
     P l r (hl:0<l) (lr:l<r) (hr:r<1) (reg:RegularParam l r P)
-    (hit:EarlierHits p T P l r) :
-    exists q L U, ArcPower p T P l r q L U.
+    (hit:EarlierHits p T P l r) (e:R) (pe:0<e) :
+    exists q L U, ArcPower p T P l r q L U /\
+      forall t,0<t<1 -> l-e<q t<r+e.
 Proof.
   destruct (arc_struck_list p hp T ht P l r hl lr hr reg hit) as [hits spec].
   assert (safeL:~struck p T (P l)).
@@ -73,8 +74,8 @@ Proof.
     as (a & pa & left & _).
   destruct (ordinary_local _ hp _ ht _ (proj1 reg) r ltac:(lra) safeR)
     as (b & pb & right & _).
-  set (d:=Rmin (Rmin a b) (Rmin l (1-r)) / 2).
-  assert (hd:0<d /\ d<a /\ d<b /\ d<l /\ r+d<1)
+  set (d:=Rmin (Rmin a b) (Rmin e (Rmin l (1-r))) / 2).
+  assert (hd:0<d /\ d<a /\ d<b /\ d<l /\ r+d<1 /\ d<e)
     by (unfold d,Rmin;repeat destruct Rle_dec;lra).
   destruct (power_interval p hp hits (l-d) (r+d) ltac:(lra) ltac:(lra) ltac:(lra))
     as (q & sm & (up & onto) & first & last & inside & _ & vel & order).
@@ -88,7 +89,9 @@ Proof.
     - split.
       + destruct (Req_dec U L);[subst;lra|lra].
       + destruct (Req_dec U 1);[subst;lra|lra]. }
-  exists q,L,U. constructor;try assumption.
+  exists q,L,U. split.
+  2:{ intros t ht'. pose proof (up 0 t (proj1 ht')). pose proof (up t 1 (proj2 ht')). lra. }
+  constructor;try assumption.
   - intros t [lo hi]. split.
     + destruct (Rle_lt_or_eq_dec _ _ lo);[pose proof (up _ _ r0);lra|subst;lra].
     + destruct (Rle_lt_or_eq_dec _ _ hi);[pose proof (up _ _ r0);lra|subst;lra].
@@ -108,4 +111,14 @@ Proof.
       (fun n=>proj2 (proj1 reg n)) (proj1 caught) der nz)
       as (g & smooth & gt & form).
     exists g. split;[exact smooth|]. split;[intro bad;rewrite bad in gt;lra|exact form].
+Qed.
+
+Theorem arc_parameters p (hp:(2<=p)%nat) T (ht:0<=T)
+    P l r (hl:0<l) (lr:l<r) (hr:r<1) (reg:RegularParam l r P)
+    (hit:EarlierHits p T P l r) :
+    exists q L U, ArcPower p T P l r q L U.
+Proof.
+  destruct (arc_parameters_in p hp T ht P l r hl lr hr reg hit 1 Rlt_0_1)
+    as (q & L & U & param & _).
+  now exists q,L,U.
 Qed.

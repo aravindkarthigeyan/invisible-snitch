@@ -4,7 +4,7 @@
 
 This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
 
-For the geometry, see [the remaining obligations and verified steps](GEOMETRY.md) and [the reduction theorem](Reduction.v). For every fixed speed strictly between zero and one, Coq proves exact capture for [finite sets](FiniteLabels.v), [sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections](FarLanding.v).
+For the geometry, see [the remaining obligation and verified steps](GEOMETRY.md) and [the reduction theorem](Surgery.v). For every fixed speed strictly between zero and one, Coq proves exact capture for [finite sets](FiniteLabels.v), [sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections](FarLanding.v).
 
 **Start with [Analysis.v](Analysis.v), [Consequences.v](Consequences.v) and [Sharper.v](Sharper.v).** The following are checked theorem types. The proposition AnalysisStep is defined in [Main.v](Main.v).
 
@@ -181,16 +181,16 @@ Boundary.geometry_of_smooth_curves : SmoothCurves -> GeometryStep
 
 The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication.
 
-[Reduction.v](Reduction.v) gives a more specific conditional theorem.
+[Surgery.v](Surgery.v) discharges the first premise of [the original reduction](Reduction.v).
 
 ~~~coq
-Theorem smooth_curves_reduction : LoopSurgery -> LongReshaping -> SmoothCurves.
+Theorem loop_surgery : LoopSurgery.
+Theorem smooth_curves_of_long_reshaping : LongReshaping -> SmoothCurves.
 ~~~
 
-1. **LoopSurgery** asks for a global parametrization of the explicitly completed front with one fewer loop. Local smoothness, separation and finiteness of the added set are proved. The remaining issue is to assemble the local charts on each affected component and prove its global shape.
-2. **LongReshaping** asks for the actual physical approximation after the long run. [Tracking.v](Tracking.v) fixes the limiting set from the long-run data and requires transport of every label without contact. The required control is uniform in position and first derivative. For each approximant only finite bounds through order $p+3$ are required. Its duration and distance may depend on the tolerance.
+Each completed front has one fewer loop, including when the same run hits several points on an arc. [SurgeryArc.v](SurgeryArc.v) also supplies smooth disjoint reference arcs for any positive scale.
 
-Both statements are open. [The geometry guide](GEOMETRY.md) explains how the checked proof uses them. In particular the last straight approach, positive interpolation and high-order landing estimates have been verified.
+**LongReshaping** remains open. [Tracking.v](Tracking.v) fixes the limiting set from the long-run data and requires transport of every label without contact. The required control is uniform in position and first derivative. For each approximant only finite bounds through order $p+3$ are required. Its duration and distance may depend on the tolerance. [The geometry guide](GEOMETRY.md) explains the verified steps on both sides of this gap.
 
 ## Verification record
 
@@ -256,6 +256,11 @@ Print Reduction.LoopSurgery.
 Print Reduction.LongReshaping.
 Check Reduction.smooth_curves_reduction.
 Print Assumptions Reduction.smooth_curves_reduction.
+From Snitch Require Surgery.
+Check Surgery.loop_surgery.
+Print Assumptions Surgery.loop_surgery.
+Check Surgery.smooth_curves_of_long_reshaping.
+Print Assumptions Surgery.smooth_curves_of_long_reshaping.
 Check FiniteLabels.finite_set_capture.
 ~~~
 

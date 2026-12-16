@@ -1,18 +1,17 @@
 # Geometry of exact capture in Coq
 
-[Reduction.v](Reduction.v) connects the verified parts of the [smooth-curves argument](../../paper/smooth-curves/curves.tex). Its final theorem is **conditional**.
+[Surgery.v](Surgery.v) applies [the original reduction](Reduction.v) and connects the verified parts of the [smooth-curves argument](../../paper/smooth-curves/curves.tex). Its final theorem is **conditional**.
 
 ~~~coq
-Theorem smooth_curves_reduction : LoopSurgery -> LongReshaping -> SmoothCurves.
+Theorem loop_surgery : LoopSurgery.
+Theorem smooth_curves_of_long_reshaping : LongReshaping -> SmoothCurves.
 ~~~
 
 ## What remains to be proved?
 
-**LoopSurgery.** After cutting the first loop on a regular ray, the explicit set of survivors plus the added points must have a global decomposition with one fewer loop. The physical stage, smooth local charts, separation and finite list of added points are checked. A local parametrization around each hit does not itself give one global smooth regular parametrization for the newly opened loop or for an arc with several earlier hits.
+**LongReshaping.** After all loops are open, a physical stage must place the remaining family sufficiently close to the ideal shortened arcs in a distant frame. [SurgeryArc.v](SurgeryArc.v) constructs the smooth disjoint reference arcs from the actual long-run data for any chosen positive scale. Their parametrizations are fixed before the tolerance. The long-run duration may depend on that tolerance. The pointwise field estimates need to be integrated with control of first derivatives, and the shortening flow needs to be approximated by realizable motions. [Shear.v](Shear.v) checks the ideal polynomial operations and a cancellation in the turn. It provides only part of this argument.
 
-**LongReshaping.** After all loops are open, a physical stage must place the remaining family sufficiently close to the ideal shortened arcs in a distant frame. The reference arcs must represent the actual long-run data. Their parametrizations are chosen before the tolerance. The long-run duration may depend on that tolerance. The pointwise field estimates need to be integrated with control of first derivatives, and the shortening flow needs to be approximated by realizable motions. [Shear.v](Shear.v) checks the ideal polynomial operations and a cancellation in the turn. It provides only part of this argument.
-
-The proof counts loops in a given decomposition, selects the first hit among all loop components and applies **LoopSurgery** once per loop. At count zero it applies **LongReshaping**, then the [robust landing theorem](RobustLanding.v) and the [analytic sweep](README.md). Both missing statements are propositions in theorem types. Printing foundational assumptions alone cannot detect them. See [how to inspect both](README.md#reproduce-and-inspect).
+The proof counts loops in a given decomposition, selects the first hit among all loop components and applies **LoopSurgery** once per loop. At count zero it applies **LongReshaping**, then the [robust landing theorem](RobustLanding.v) and the [analytic sweep](README.md). The remaining premise appears in the theorem type. Printing foundational assumptions alone cannot detect it. See [how to inspect both](README.md#reproduce-and-inspect).
 
 ## What is already verified?
 
@@ -23,7 +22,7 @@ The proof counts loops in a given decomposition, selects the first hit among all
 | Ordinary labels | [OrdinaryMotion.v](OrdinaryMotion.v) proves smoothness and nonzero velocity at every surviving regular label. It also proves preservation of entire families when no point is struck. |
 | Take a long run | [LongRun.v](LongRun.v) gives a common duration threshold and proves that the time-independent coordinate pair separates the original labels. |
 | Choose the target | [ShearShorten.v](ShearShorten.v) supplies a finite time and one shear. [RobustLanding.v](RobustLanding.v) gives a tolerance and a distance threshold sufficient for exact capture. |
-| Land and sweep | [FarLanding.v](FarLanding.v) proves [two exact capture theorems](#two-exact-capture-theorems) without either open hypothesis. |
+| Land and sweep | [FarLanding.v](FarLanding.v) proves [two exact capture theorems](#two-exact-capture-theorems) without any reshaping hypothesis. |
 
 ## A transverse stop creates two endpoints
 
@@ -45,7 +44,7 @@ $$
 
 - These points are distinct. Neither belongs to the actual survivor set after the wait. The squared distance between them is $4(1-V^2)$, giving the exact separation $\sqrt 3$ at speed $1/2$ in [the illustrated example](../../paper/smooth-curves/#a-ray-that-hits-the-boundary-three-times).
 
-The set can be enlarged by the two limit points to study the completed front. This never continues a captured target's trajectory past its collision. The statement is local and permits unrelated crossings on the same ray. [LoopCut.v](LoopCut.v) now supplies the ray. Proving that the whole completion is an embedded smooth arc remains open.
+The set can be enlarged by the two limit points to study the completed front. This never continues a captured target's trajectory past its collision. The statement is local and permits unrelated crossings on the same ray. [LoopCut.v](LoopCut.v) now supplies the ray. [LoopOpening.v](LoopOpening.v) proves that the whole completed loop is an embedded smooth arc.
 
 ### Why the stop time matters
 
@@ -219,11 +218,11 @@ $$
 
 The factor $h$ is smooth on $(0,1)$. This gives the same parameter $q$ at all crossings, even for a highly folded arc.
 
-## A possible route to global gluing
+## Global parametrization and loop count
 
-The rest of this section is a proof plan for **LoopSurgery**. To connect the new parameter with [BackCompletion.v](BackCompletion.v), take a smooth signed odd root of the nonzero factor $h$ near each hit. Use a slightly larger interval at the outset so the original endpoints have smooth neighborhoods.
+[Intrinsic.v](Intrinsic.v) transfers transversality and endpoint exclusion between parametrizations. [ArcCompletion.v](ArcCompletion.v) proves global regularity and exact coverage for each arc. To connect the new parameter with [BackCompletion.v](BackCompletion.v), take a smooth signed odd root of the nonzero factor $h$ near each hit. Use a slightly larger interval at the outset so the original endpoints have smooth neighborhoods.
 
-For the loop that is opened, the selected hit is its only struck point. Start its periodic parametrization at that hit, unwrap one period, and use the fraction of the period
+For the loop that is opened, the selected hit is its only struck point. [Unwrap.v](Unwrap.v) starts its periodic parametrization at that hit, including when it is the old seam. [LoopCompression.v](LoopCompression.v) uses the fraction of the period
 
 $$
 \phi(u)=\frac{u^p}{u^p+(1-u)^p},\qquad 0\le u\le1 .
@@ -231,4 +230,6 @@ $$
 
 Its derivative is positive in the interior. Both endpoint approaches have order $p$, matching the two stopping charts. Use the smooth chart to extend across each endpoint. The physical trajectory of the stopped label ends at contact.
 
-A formal implementation must tie the chosen transverse parametrizations to the tagged components in [Reduction.v](Reduction.v), check coverage and agreement on overlapping neighborhoods, and preserve the periodic seams of uncut loops. The [completed separation theorem](CompletedSeparation.v) handles distinct original labels. The two endpoint images of the same opened label require the separate endpoint-gap theorem.
+[LoopOpening.v](LoopOpening.v) proves global coverage and injectivity. Both endpoints have the same source label, so the proof uses their explicit positive gap as well as separation for distinct labels.
+
+[Surgery.v](Surgery.v) inducts over a tagged decomposition with a complementary family. In each recursive call the same ambient ray and separation estimates remain available. The count drops by one if the selected point belongs to a loop in the current subfamily and stays unchanged otherwise. The selected point belongs to a marked loop in the full family. This proves **loop_surgery** for exactly the proposition in [Reduction.v](Reduction.v).

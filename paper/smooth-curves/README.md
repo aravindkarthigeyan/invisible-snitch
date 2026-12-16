@@ -28,7 +28,7 @@ The example on page 12 starts with $(4\cos s,\sin s+8\cos^2 s)$ at speed $v=1/2$
 
 The [Coq development](../../formal/coq/) proves the sweep lemma on pages 9–11 by a modified transport argument. It permits a Lipschitz highest derivative in place of one more continuous derivative. At speed $V=1-1/p$, the deadline can be made as close to $p$ as desired by shrinking the permitted graph size.
 
-[FirstCut.v](../../formal/coq/FirstCut.v) proves that the two sides of a transverse stop give distinct limiting endpoints after the wait, including the $\sqrt{3}$ gap above. [The geometry guide](../../formal/coq/GEOMETRY.md) distinguishes this local statement from the remaining global proof.
+[FirstCut.v](../../formal/coq/FirstCut.v) proves that the two sides of a transverse stop give distinct limiting endpoints after the wait, including the $\sqrt{3}$ gap above. [The geometry guide](../../formal/coq/GEOMETRY.md) explains how these endpoints fit into a global parametrization of the opened loop.
 
 ## Where to check the argument
 
@@ -61,6 +61,6 @@ The scripts cover selected calculations. To rebuild the formal results from this
 make -C ../../formal/coq -j4 verify
 ~~~
 
-[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. The [remaining obligations](../../formal/coq/Reduction.v) concern global smooth parametrization after a cut and physical realization of the reshaping maneuver. The full theorem is conditional on both.
+[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. [Surgery.v](../../formal/coq/Surgery.v) proves global smooth parametrization after a cut and decreases the number of loops by one. The full theorem remains conditional on [physical reshaping](../../formal/coq/GEOMETRY.md#how-the-physical-approximation-is-specified).
 
 The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

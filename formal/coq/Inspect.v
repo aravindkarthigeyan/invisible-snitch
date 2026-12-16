@@ -336,3 +336,39 @@ Check Intrinsic.intrinsic_interior.
 Print Assumptions Intrinsic.intrinsic_interior.
 Check ArcParameters.arc_parameters.
 Print Assumptions ArcParameters.arc_parameters.
+
+From Snitch Require ArcParameters ArcTrace EarlierChart ArcCompletion SurgeryPieces SurgeryMotion ProfileList OrdinaryProfile ProfileArc SurgeryArc LoopCompression OpeningEnds LoopGlue LoopOpening Untouched.
+Check EarlierChart.earlier_local.
+Print Assumptions EarlierChart.earlier_local.
+Check ArcCompletion.arc_complete.
+Print Assumptions ArcCompletion.arc_complete.
+Check SurgeryMotion.rotate_decomposition.
+Print Assumptions SurgeryMotion.rotate_decomposition.
+Check OrdinaryProfile.ordinary_profile.
+Print Assumptions OrdinaryProfile.ordinary_profile.
+Check ProfileArc.arc_profile.
+Print Assumptions ProfileArc.arc_profile.
+Check SurgeryArc.earlier_arc.
+Print Assumptions SurgeryArc.earlier_arc.
+Check SurgeryArc.embedded_profiles.
+Print Assumptions SurgeryArc.embedded_profiles.
+Check LoopOpening.open_loop.
+Print Assumptions LoopOpening.open_loop.
+Check Untouched.untouched_loop.
+Print Assumptions Untouched.untouched_loop.
+
+From Snitch Require Surgery WordMotion WordComposition LongBounds HamDecomp HamStep.
+Check Surgery.loop_surgery.
+Print Assumptions Surgery.loop_surgery.
+Check Surgery.geometry_of_long_reshaping.
+Print Assumptions Surgery.geometry_of_long_reshaping.
+Check Surgery.smooth_curves_of_long_reshaping.
+Print Assumptions Surgery.smooth_curves_of_long_reshaping.
+Check WordComposition.words_realized.
+Print Assumptions WordComposition.words_realized.
+Check LongBounds.launch_bounds.
+Print Assumptions LongBounds.launch_bounds.
+Check LongBounds.launch_decay.
+Print Assumptions LongBounds.launch_decay.
+Check HamStep.polynomial_splitting.
+Print Assumptions HamStep.polynomial_splitting.

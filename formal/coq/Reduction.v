@@ -1,6 +1,5 @@
-(** Connecting the two ends of the geometric proof. The two remaining
-    propositions are explicit hypotheses of geometry_reduction.
-    Neither is declared as an axiom. *)
+(** Connect the geometric statements to the exact capture theorem.
+    Surgery.v proves the first premise of geometry_reduction. *)
 From Coq Require Import Reals List Psatz.
 From Snitch Require Export Tracking.
 Local Open Scope R_scope.
