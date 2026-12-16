@@ -5,9 +5,9 @@ Can one path catch an invisible target that always runs directly away? Harry kno
 | Where can the Snitch start? | What the argument gives | Read it |
 |---|---|---|
 | On a circle of known radius $d$ | Exact capture by $13.1d$ for $v\le 0.0058$ | [Illustrated proof](paper/readable/snitch-readable.pdf) · [Explicit bound](paper/snitch.pdf) |
-| On smooth curves, including nonconvex boundaries or two concentric circles | **Research draft** proposing finite-time exact capture for every fixed $0<v<1$ | [12-page paper](paper/smooth-curves/curves.pdf) · [Guide and checks](paper/smooth-curves/) |
+| On smooth curves, including nonconvex boundaries or two concentric circles | **Exact capture for every fixed $0<v<1$**, [proved in Coq](formal/coq/Capture.v) | [12-page paper](paper/smooth-curves/curves.pdf) · [Guide and checks](paper/smooth-curves/) |
 
-Both arguments await independent human review. The animation below shows the original circle strategy.
+The [formal proof](formal/coq/) uses a different turn and a modified final sweep. Both written arguments await independent human review. The animation below shows the original circle strategy.
 
 ![The capture path from the proof: run through the front, touch down tangentially, walk the front all the way round](docs/images/design-T.gif)
 
@@ -38,9 +38,9 @@ Harry first catches the nearest candidate on the ray and waits. This opens the l
 
 **[Step through the first cut](https://aravindkarthigeyan.com/invisible-snitch/viz/curves.html)** · [See the example and proof map](paper/smooth-curves/) · [Review the source](paper/smooth-curves/curves.tex)
 
-The proposed result covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
+The theorem covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
 
-**[Machine-checked results in Coq](formal/coq/)** include exact capture from finite sets, sufficiently small graphs, sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections. [Loop surgery](formal/coq/Surgery.v) reduces any finite number of loops to arcs. [Physical reshaping](formal/coq/GEOMETRY.md) remains open for arbitrary arcs. The all-speeds circle case remains open in the formalization.
+[**The Coq proof**](formal/coq/Capture.v) gives one finite deadline and one predetermined path for all starting points. [Circle.v](formal/coq/Circle.v) verifies the original circle problem for every positive radius and every fixed $0<v<1$. It also covers any finite list of concentric circles. [Threshold.v](formal/coq/Threshold.v) proves that the speed threshold is sharp whenever the starting set contains a nonzero point. See the [proof guide](formal/coq/GEOMETRY.md) and [verification commands](formal/coq/#reproduce-and-inspect).
 
 ## The original circle result
 
@@ -89,7 +89,7 @@ A longer plain-language walkthrough is in **[docs/PROOF_OVERVIEW.md](docs/PROOF_
 
 | Path | What it is |
 |---|---|
-| [`paper/smooth-curves/`](paper/smooth-curves/) | Research draft on exact capture for smooth curves, with its source, illustrated example and reproducible checks. |
+| [`paper/smooth-curves/`](paper/smooth-curves/) | Manuscript on exact capture for smooth curves, with its source, illustrated example and reproducible checks. |
 | [formal/coq/](formal/coq/) | Coq proofs, [geometric results](formal/coq/GEOMETRY.md) and reproducible kernel checks. |
 | [`paper/readable/snitch-readable.pdf`](paper/readable/snitch-readable.pdf) | The readable 42-page standalone proof that some $v_0 > 0$ works, with pictures and no computer step. Sources and figure scripts are in the same folder. |
 | [`paper/snitch.pdf`](paper/snitch.pdf) | The explicit 50-page standalone paper proving the theorem and corollary with $v_0 = 5.8\cdot10^{-3}$. |
@@ -123,7 +123,7 @@ To rebuild the two circle papers, run `pdflatex snitch.tex` twice in `paper/`, o
 
 ## Review status
 
-- **Smooth curves.** Coq verifies the small-graph sweep, the full induction opening loops and [exact capture for two classes of curves](formal/coq/GEOMETRY.md#two-exact-capture-theorems). The [conditional theorem](formal/coq/Surgery.v) still requires a proof of the long-run reshaping maneuver. The all-speeds draft awaits independent human review.
+- **Smooth curves.** [Coq proves the exact capture theorem](formal/coq/Capture.v) for the specified class at each fixed speed strictly between zero and one. The paper's rotating maneuver and transport estimates remain subject to independent review.
 - **Original circle papers.** The explicit paper received two referee passes per piece and two end-to-end AI audits. The readable version received two AI referee passes and one audit. The explicit bound depends on 218 numerical conditions, several with margins below 0.1%.
 - **Simulation.** The circle simulation illustrates the older strategy beyond its proven speed range. It does not implement the smooth-curve construction.
 

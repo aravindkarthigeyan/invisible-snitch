@@ -79,7 +79,7 @@ Proof.
   exists t. split; [exact ht|]. apply exact_by; [lra|exact win].
 Qed.
 
-(** This equivalence clarifies the scope of the remaining task. It
-    cannot be used to produce an unconditional proof of either side. *)
+(** A scope check on GeometryStep. The forward construction in Capture.v
+    uses the physical stages and does not require this equivalence. *)
 Theorem geometric_boundary : GeometryStep <-> SmoothCurves.
 Proof. split; [apply smooth_curves_of_geometry|apply geometry_of_smooth_curves]. Qed.

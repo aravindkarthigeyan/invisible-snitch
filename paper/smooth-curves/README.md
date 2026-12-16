@@ -2,7 +2,7 @@
 
 [Read the 12-page draft](curves.pdf) · [Explore the first cut](https://aravindkarthigeyan.com/invisible-snitch/viz/curves.html) · [LaTeX source](curves.tex) · [Review status](../../docs/STATUS.md)
 
-**Research draft, December 2026.** This is an AI-assisted proposed proof. AI reviewers examined the geometry and the final sweep. Independent human verification is still pending.
+**Research draft, December 2026.** This is an AI-assisted proposed proof. AI reviewers examined the geometry and the final sweep. Independent human verification of the draft is still pending. [Coq now verifies the theorem](../../formal/coq/Capture.v) by a modified proof. The [geometry guide](../../formal/coq/GEOMETRY.md) explains the straight turn that replaces the rotating maneuver.
 
 ## What changes when Harry knows a curve?
 
@@ -61,6 +61,6 @@ The scripts cover selected calculations. To rebuild the formal results from this
 make -C ../../formal/coq -j4 verify
 ~~~
 
-[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. [Surgery.v](../../formal/coq/Surgery.v) proves global smooth parametrization after a cut and decreases the number of loops by one. The full theorem remains conditional on [physical reshaping](../../formal/coq/GEOMETRY.md#how-the-physical-approximation-is-specified).
+[LoopCut.v](../../formal/coq/LoopCut.v) verifies the first loop cut. [FarLanding.v](../../formal/coq/FarLanding.v) proves the entire passage from separated regular projections at sufficiently large distance to exact capture. [Surgery.v](../../formal/coq/Surgery.v) proves global smooth parametrization after a cut and decreases the number of loops by one. [Capture.v](../../formal/coq/Capture.v) proves physical reshaping and the full theorem. The proof chooses a fixed path and deadline before quantifying over the starting point. [Circle.v](../../formal/coq/Circle.v) gives explicit corollaries for one, two and finitely many concentric circles.
 
 The [repository licenses](../../LICENSE) apply to this directory. The paper and documentation use CC BY 4.0 and the Python scripts use MIT.

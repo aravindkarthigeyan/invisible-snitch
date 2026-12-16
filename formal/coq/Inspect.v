@@ -410,3 +410,38 @@ Check SwapBalancing.swap_balancing.
 Print Assumptions SwapBalancing.swap_balancing.
 Check SwapKicks.swap_kicks.
 Print Assumptions SwapKicks.swap_kicks.
+
+(** Public statement checks. Keep all geometric inputs explicit. *)
+From Snitch Require Capture Threshold Circle.
+Print Main.FamilyOfCurves.
+Print Main.Component.
+Print Main.RegularParam.
+Print Main.IsArc.
+Print Main.IsLoop.
+Print Model.Admissible.
+Print Consequences.ExactBy.
+Check (Capture.smooth_curves :
+  forall (C:Model.Family) (v:R), Main.FamilyOfCurves C -> 0<v<1 ->
+    exists T H, Model.Admissible H T /\ forall z, C z ->
+      exists S b, b<=T /\ Model.FirstHit v H S z b).
+Check (Circle.circle_exact_capture :
+  forall d v:R, 0<d -> 0<v<1 ->
+    exists T, Consequences.ExactBy v (fun z=>Model.sqdist z Model.origin=d^2) T).
+
+From Snitch Require TurnJacobian TurnEstimate Capture Circle Threshold.
+Check TurnEstimate.turn_approx.
+Print Assumptions TurnEstimate.turn_approx.
+Check Capture.long_reshaping.
+Print Assumptions Capture.long_reshaping.
+Check Capture.geometry_step.
+Print Assumptions Capture.geometry_step.
+Check Capture.smooth_curves.
+Print Assumptions Capture.smooth_curves.
+Check Capture.exact_capture.
+Print Assumptions Capture.exact_capture.
+Check Circle.circle_exact_capture.
+Print Assumptions Circle.circle_exact_capture.
+Check Circle.concentric_exact_capture.
+Print Assumptions Circle.concentric_exact_capture.
+Check Threshold.sharp_threshold.
+Print Assumptions Threshold.sharp_threshold.

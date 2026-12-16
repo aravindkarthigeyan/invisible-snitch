@@ -25,6 +25,7 @@ Bearing.v
 Bernstein.v
 Boundary.v
 Bridge.v
+Capture.v
 Chain.v
 CharEst.v
 CharPaths.v
@@ -34,6 +35,7 @@ CharVal.v
 ChartInverse.v
 ChartLimit.v
 ChartMotion.v
+Circle.v
 Clock.v
 CoefficientDerivative.v
 CoefficientEstimates.v
@@ -126,6 +128,7 @@ OpeningEnds.v
 OrdinaryMotion.v
 OrdinaryProfile.v
 Oscillation.v
+Placement.v
 PolarSmooth.v
 PowerMean.v
 PowerParameters.v
@@ -189,6 +192,7 @@ TensorCutoff.v
 TensorDensity.v
 TensorHamiltonian.v
 TensorLift.v
+Threshold.v
 TimeExtension.v
 Tracking.v
 Transform.v
@@ -197,7 +201,9 @@ TransverseSides.v
 TurnAssembly.v
 TurnCancellation.v
 TurnData.v
+TurnEstimate.v
 TurnFields.v
+TurnJacobian.v
 TurnLaw.v
 TurnLimits.v
 TurnMean.v

@@ -1,19 +1,24 @@
 # Geometry of exact capture in Coq
 
-[Surgery.v](Surgery.v) applies [the original reduction](Reduction.v) and connects the verified parts of the [smooth-curves argument](../../paper/smooth-curves/curves.tex). Its final theorem is **conditional**.
+[Capture.v](Capture.v) proves the [smooth-curves theorem](../../paper/smooth-curves/curves.tex) for every fixed $0<v<1$. The input is a finite union of pairwise disjoint smooth regular arcs and simple closed curves away from the origin. Each arc has a smooth extension past both endpoints. Each loop has a smooth periodic seam.
 
 ~~~coq
-Theorem loop_surgery : LoopSurgery.
-Theorem smooth_curves_of_long_reshaping : LongReshaping -> SmoothCurves.
+Theorem long_reshaping : LongReshaping.
+Theorem geometry_step : GeometryStep.
+Theorem smooth_curves : SmoothCurves.
+Theorem exact_capture (C:Family) (v:R) (family:FamilyOfCurves C) (speed:0<v<1) :
+    exists T:R, ExactBy v C T.
 ~~~
 
-## What remains to be proved?
+One pursuer path works for the whole family. The deadline is finite. Each starting point has a first-hit witness at a unique time within the deadline, and a continuous solution following the outward law cannot avoid contact through that time. [Inspect.v](Inspect.v) also checks the statement with the order of quantifiers written out. [Circle.v](Circle.v) checks circles of every positive radius and finite collections of concentric circles.
 
-**LongReshaping.** After all loops are open, a physical stage must place the remaining family sufficiently close to the ideal shortened arcs in a distant frame. [SurgeryArc.v](SurgeryArc.v) constructs the smooth disjoint reference arcs from the actual long-run data for any chosen positive scale. Their parametrizations are fixed before the tolerance. The long-run duration may depend on that tolerance. The pointwise field estimates need to be integrated with control of first derivatives, and the shortening flow needs to be approximated by realizable motions. [Shear.v](Shear.v) checks the ideal polynomial operations and a cancellation in the turn. It provides only part of this argument.
+## How the proof fits together
 
-The proof counts loops in a given decomposition, selects the first hit among all loop components and applies **LoopSurgery** once per loop. At count zero it applies **LongReshaping**, then the [robust landing theorem](RobustLanding.v) and the [analytic sweep](README.md). The remaining premise appears in the theorem type. Printing foundational assumptions alone cannot detect it. See [how to inspect both](README.md#reproduce-and-inspect).
+[Reduction.v](Reduction.v) identifies two sufficient geometric statements. [Surgery.v](Surgery.v) proves **LoopSurgery**. A cut on a regular ray opens precisely the first loop it hits. Induction on the loop count leaves only arcs. [Capture.v](Capture.v) proves **LongReshaping**. It transports every label to a matched point of an approximation to the shortened family, with arbitrarily small error in positions and first derivatives. [RobustLanding.v](RobustLanding.v) turns that estimate into strict inequalities on the actual arcs. [The analytic sweep](README.md#how-the-analytic-proof-works) then gives exact contact.
 
-## What is already verified?
+The proof diverges from the paper in three places. A [straight turn](#a-straight-turn-with-exact-cancellation) replaces the rotating turn. The shortening field is built on [local graph charts](#constructing-the-shortening-hamiltonian). The transport proof uses a different function space and contraction. This verifies the conclusion without requiring every intermediate estimate of the manuscript.
+
+## Proof map
 
 | Part of the argument | Checked result |
 |---|---|
@@ -132,7 +137,7 @@ $$
 
 Here $M=g=1$ works for every frequency $N$. The slope in the first coordinate is bounded by one and the second-coordinate derivative is one. Each arc is smooth. For every $N\ge\pi/2$, **large_second_derivative** gives a parameter at which the second derivative of the first coordinate equals $-N$. Nevertheless **uniform_oscillations** gives the **same range threshold** for every real frequency $N\ge1$ at each fixed speed. It also proves membership in the original smooth-curves class. The path and deadline may depend on the known arc.
 
-The conditional theorem **geometry_of_far_placement** shows precisely what would suffice for arbitrary curves. For each family and $p$ one must obtain physical stages at arbitrarily large relative range with the same $M,g$, up to a common rotation and positive scaling. **FarPlacement is still unproved.** As in [Boundary.v](Boundary.v), a stage may already catch all labels. This implication alone gives no method to construct the stage.
+[Placement.v](Placement.v) gives a second way to finish the geometric proof. **stable_placement** fixes one ideal list of arcs, a bound on its coordinates and first derivatives, a positive separation margin and a stability tolerance. For every requested range and positive accuracy there is a physical preparation with that accuracy at or beyond the requested range, up to one common rotation and scale. **far_placement** follows by taking the stability tolerance. This construction uses loop surgery and label tracking directly. It has no need for the logical converse in [Boundary.v](Boundary.v).
 
 ## Selecting a first cut and a shortening target
 
@@ -140,7 +145,7 @@ The conditional theorem **geometry_of_far_placement** shows precisely what would
 
 [LoopCut.v](LoopCut.v) proves **first_loop_stage**. Choose a subfamily containing a loop, for instance the union of all loops. The path stops at the first intersection in this subfamily, may catch earlier labels outside it, and then waits. The proof checks the stage in the original coordinates. The only label caught from the chosen subfamily is the selected crossing.
 
-[ShearShorten.v](ShearShorten.v) treats a separate step later in the manuscript. Given finitely many parametrized arcs with distinct base points and nonzero initial tangents, one linear shear and one finite shortening time give the required strict projections, allowing each parameter to be reversed. [ArcStability.v](ArcStability.v) shows that the result survives sufficiently small perturbations of positions and first derivatives. Restricting to short parameter intervals describes the desired image of an ideal flow. Discarding the other starting labels would invalidate a pursuit proof. A physical realization for the entire family remains necessary.
+[ShearShorten.v](ShearShorten.v) treats a separate step later in the manuscript. Given finitely many parametrized arcs with distinct base points and nonzero initial tangents, one linear shear and one finite shortening time give the required strict projections, allowing each parameter to be reversed. [ArcStability.v](ArcStability.v) shows that the result survives sufficiently small perturbations of positions and first derivatives. Restricting to short parameter intervals describes the desired image of an ideal flow. Discarding the other starting labels would invalidate a pursuit proof. [Capture.v](Capture.v) realizes this approximation for the entire family.
 
 ## Smooth extension at the stopping crossing
 
@@ -158,7 +163,7 @@ $$
 (X',Y')=(\beta Y,-\beta X+Y)+\frac1R(-Y^2/2,-XY)+E.
 $$
 
-For $|X|,|Y|\le M\le R/2$, each component of $E$ is bounded by $6M^3/R^2$. Its derivative along a differentiable family of offsets, at fixed $R$, is bounded by $16M^2(|dX|+|dY|)/R^2$. These local bounds do not yet give the integrated estimates on the trajectories over the growing time intervals in the draft.
+For $|X|,|Y|\le M\le R/2$, each component of $E$ is bounded by $6M^3/R^2$. Its derivative along a differentiable family of offsets, at fixed $R$, is bounded by $16M^2(|dX|+|dY|)/R^2$. The integrated bounds for the paper's rotating maneuver are outside the formal proof. The construction below uses explicit straight trajectories.
 
 ## The two kinds of crossing
 
@@ -198,7 +203,7 @@ $$
 
 The scale and the arcs are fixed before the requested shear, shortening time, tolerance and minimum range. For a label at parameter $u$, the ideal output is the shear of the point at parameter $e^{-\tau}u$. If orientation is reversed, the same reversal is made on both sides of the comparison. The actual physical stage must transport each label of the completed long-run set to the matched point of an actual approximating arc. All labels must survive that stage, including auxiliary points used in the completion.
 
-**tracked_preparation** verifies that these data give the needed physical stage and the first-order comparison. This closes a logical loophole in using the weaker **Prepared** interface alone, which permits a stage to catch every label and leave the output unused. The existence of the tracked motion is part of **LongReshaping** and remains open. Once it is supplied, **robust_landing** uses one positive tolerance for the entire family. From there through first contact all steps are exact.
+**tracked_preparation** verifies that these data give the needed physical stage and the first-order comparison. This closes a logical loophole in using the weaker **Prepared** interface alone, which permits a stage to catch every label and leave the output unused. **long_reshaping** supplies this tracked motion. Once it is supplied, **robust_landing** uses one positive tolerance for the entire family. From there through first contact all steps are exact.
 
 ## One parameter for several earlier hits
 
@@ -252,4 +257,51 @@ First choose the reference arcs, then the ideal word at half the requested error
 
 [ShortenExtension.v](ShortenExtension.v) constructs a Hamiltonian on the entire plane from local graphs and rectangular cutoffs. [TensorDensity.v](TensorDensity.v) obtains the polynomial approximation by approximating one-dimensional factors through their third derivatives. The resulting bound on the lifted field is independent of the accuracy requested later.
 
-[StraightTurnProof.v](StraightTurnProof.v) replaces the rotating turn in the manuscript with a single straight run. [TurnCancellation.v](TurnCancellation.v) proves exact transverse cancellation to second order at the center. The scaled estimates must also control the neighboring labels.
+[StraightTurnProof.v](StraightTurnProof.v) replaces the rotating turn in the manuscript with a single straight run. [TurnCancellation.v](TurnCancellation.v) proves exact transverse cancellation to second order at the center. [TurnEstimate.v](TurnEstimate.v) gives uniform control on the neighboring labels. [TurnAssembly.v](TurnAssembly.v) and [TurnStretch.v](TurnStretch.v) assemble the physical motion.
+
+## A straight turn with exact cancellation
+
+The same maneuver handles two different sizes of front. At range $R$ in the local radial frame suppose the offsets are $(u,Lw)$, with $u,w$ and their first label derivatives bounded by $M$. The goal is to recover the pair $(w,-u)$ after a change of frame and scale. The delicate case is $L=\sqrt{kR}$, since a quadratic error of size $L^2/R$ would then survive.
+
+Normalize the initial range to one. Put $V=1-1/p$, choose $c=(1+V)/2$, $s=\sqrt{1-c^2}$, and run horizontally at unit speed for time $T=1/(c-V)$ in coordinates where the reference point starts at $(c,s)$. The unscaled duration is $RT$. For $x=u/R$ and $y=Lw/R$ set
+
+$$
+X=c(1+x)-sy,\qquad Y=s(1+x)+cy,\qquad
+r=\sqrt{(1+x)^2+y^2}.
+$$
+
+In the box $|x|,|y|\le s/4$ we have $Y>0$ and $r+X>0$. [TurnFields.v](TurnFields.v) and [TurnOutput.v](TurnOutput.v) express the output in the new frame as $(A D(U),A E(U))$, where
+
+$$
+A=Y^{1-V}(r+X)^V,\qquad
+U=\frac{X+Vr-(1-V^2)T}{A}.
+$$
+
+The center has zero transverse output. Write $h=A(0,0)D(U(0,0))$. The gains $m=\partial_y(AD(U))(0,0)$ and $n=-\partial_x(AE(U))(0,0)$ are positive. The key exact identity is
+
+$$
+\partial_y U=\frac{1-V^2}{YrA}
+\left(\frac{TV y^2}{r+1+x}-xr\right).
+$$
+
+Thus there is no term linear in $y$. In differentiating with respect to $w$ and restoring the range, $L\partial_y U$ is controlled by $L/R$ and $L^3/R^2$ on bounded input boxes. [TurnJacobian.v](TurnJacobian.v) checks the chain rules. [TurnMean.v](TurnMean.v) passes from derivative bounds to values along radial segments, including the extra estimate on $L E(U)$ needed when differentiating $A E(U)$. The resulting uniform $C^1$ limit is
+
+$$
+\left(\frac{R(AD(U)-h)}{mL},\ \frac{R A E(U)}{n}\right)
+\longrightarrow (w,-u)
+\quad\text{as}\quad
+L^{-1},\ L/R,\ L^3/R^2\longrightarrow0 .
+$$
+
+A final straight stretch by $mL/n$ and a change of length unit realize these two different coordinate scales together. [TurnStretch.v](TurnStretch.v) proves that the final relative range can exceed any prescribed bound. The proof keeps a single admissible path and requires survival of every matched label.
+
+- For [balancing](SwapBalancing.v), the long run has limiting scaled offsets $(-b_0/(1-V),-G)$. The swap gives $(-G,b_0/(1-V))$. Here $L^2/R$ tends to zero.
+- For [kicks](SwapKicks.v), first run at speed $V$ with $L=\sqrt{kR}$ for fixed $k>0$. In relative coordinates $P=\sqrt{X^2+Y^2}+X$ stays constant. With $z=Y/P$, the function $z\exp(z^2/2)$ grows by the factor $\exp(2Vt/P)$. This invertible formula works at $Y=0$. [CriticalBounds.v](CriticalBounds.v) shows that the scaled offsets converge to $(u-kw^2/4,w)$. The swap therefore gives $(w,-u+kw^2/4)$. Here $L^2/R=k$ while $L^3/R^2$ tends to zero.
+
+## Constructing the shortening Hamiltonian
+
+For an embedded arc $\gamma$, the desired velocity at $\gamma(t)$ is $-t\gamma'(t)$. On a chart where $\gamma_1$ is invertible, write the graph as $y=b(x)$ and choose $a(\gamma_1(t))=-t\gamma_1'(t)$. Then $G(x,y)=a(x)(y-b(x))$ vanishes on the arc and $(G_y,-G_x)$ has the requested value there. A chart with the other coordinate invertible uses the interchanged formula with the sign adjusted.
+
+[GraphIsolation.v](GraphIsolation.v) separates the local trace from all other parts of the family. Choose a rectangular cutoff $M$ that equals one on a smaller neighborhood and vanishes outside the chart. Starting at zero, patch the current Hamiltonian $H$ by $H+M(G-H)$. On the trace where the cutoff can contribute, both $G$ and $H$ vanish. The term $(G-H)\nabla M$ therefore vanishes there. This preserves every gradient already matched and fixes the new neighborhood. [ShortenExtension.v](ShortenExtension.v) proves finite coverage, including endpoints.
+
+The resulting Hamiltonian is a finite sum of products of one-variable functions. [Density.v](Density.v) approximates their derivatives through order three by Bernstein approximation and repeated polynomial integration. The extra derivative gives a uniform Lipschitz bound for the joint evolution of positions and tangents on a fixed box. This bound is chosen **before** fixing the approximation error. [HamTracking.v](HamTracking.v) then controls the error of finite splitting along the reference paths $\gamma(e^{-t}u)$. [Shortening.v](Shortening.v) obtains one finite word for all arcs simultaneously. Only finitely many physical operations are performed at the accuracy required by the landing theorem.

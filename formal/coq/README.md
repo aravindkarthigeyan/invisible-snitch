@@ -1,10 +1,22 @@
 # Exact capture in Coq
 
-**Coq 8.20.1 · 15 December 2026 · Analytic step and loop surgery complete · Final turn estimates pending**
+**Coq 8.20.1 · 15 December 2026 · Exact capture proved for all fixed speeds $0<v<1$**
 
-This directory proves the sweep lemma of the [smooth-curves manuscript](https://github.com/aravindkarthigeyan/invisible-snitch/blob/631394a0992a84db03e0b994e5a706c24dadc9ea/paper/smooth-curves/curves.tex#L482-L640) and gives two strengthenings. The geometric construction for arbitrary smooth arcs and closed curves is still open in this formalization.
+[Capture.v](Capture.v) proves the full theorem in [Main.v](Main.v). Given a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding the origin, the pursuer can choose **one path and one finite deadline** before the initial point is known. The path may depend on the family and the known speed. It catches each target exactly. There is no general numerical deadline here.
 
-For the geometry, see [the remaining obligation and verified steps](GEOMETRY.md) and [the reduction theorem](Surgery.v). For every fixed speed strictly between zero and one, Coq proves exact capture for [finite sets](FiniteLabels.v), [sufficiently narrow radial graphs and sufficiently distant arcs with separated regular projections](FarLanding.v).
+~~~coq
+Theorem long_reshaping : LongReshaping.
+Theorem geometry_step : GeometryStep.
+Theorem smooth_curves : SmoothCurves.
+Theorem exact_capture (C:Family) (v:R) (family:FamilyOfCurves C) (speed:0<v<1) :
+    exists T:R, ExactBy v C T.
+~~~
+
+[Circle.v](Circle.v) applies this to every circle of positive radius centered at the origin, and to any finite list of such radii. [Threshold.v](Threshold.v) permits an arbitrary subset of the smooth family and the origin. If that subset contains at least one nonzero point, the condition $v<1$ is necessary and sufficient among positive speeds.
+
+The [geometry guide](GEOMETRY.md) traces the proof from the first loop cut to physical reshaping and the final sweep. The formal proof differs from the [manuscript](../../paper/smooth-curves/curves.tex). In particular it uses a straight turn with an exact cancellation, a graph-based construction of the Hamiltonian, and a modified transport proof. See [how to reproduce the checks](#reproduce-and-inspect).
+
+## Analytic results
 
 **Start with [Analysis.v](Analysis.v), [Consequences.v](Consequences.v) and [Sharper.v](Sharper.v).** The following are checked theorem types. The proposition AnalysisStep is defined in [Main.v](Main.v).
 
@@ -170,16 +182,16 @@ $$
 
 FastSweep.v checks these inequalities, including the time change. Taking $pm^2(1+\delta)/2\le\delta$ suffices for $b\le p(1+\delta)$. Sharper.v imposes a slightly stronger convenient smallness condition and proves the result with a uniform threshold. Conversely, the label at $(1,f_0(1))$ has initial distance at least one. Speed.necessary_time bounds the closing rate by $1-v$ even for a pursuer satisfying only the chord bound. This gives the matching lower bound at the normalized speeds.
 
-## The remaining global problem
+## How the two halves fit together
 
-The project **does not prove** capture for every finite disjoint family of smooth arcs and loops away from the origin. The following pair of implications appears in the check.
+The following equivalence is useful for understanding the interface between the geometry and the sweep.
 
 ~~~coq
 Analysis.smooth_curves_of_geometry : GeometryStep -> SmoothCurves
 Boundary.geometry_of_smooth_curves : SmoothCurves -> GeometryStep
 ~~~
 
-The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication.
+The first implication uses the new analytic theorem, physical splicing, rotations and scaling, and speed reduction. For the converse, Glue.Stage allows each label either to be caught by the prefix or to end at a point of the prepared graph. A hypothetical winning path can already catch every label. After clamping it for endpoint continuity, one may take the zero graph as unused output. Hence the current geometric interface has the **same logical strength** as the full target. This scope check gives no construction of that prefix. The proof of analysis_step has no dependency on Boundary.v or on either global implication. [Placement.v](Placement.v) also proves the separate FarPlacement statement by constructing the physical stages.
 
 [Surgery.v](Surgery.v) discharges the first premise of [the original reduction](Reduction.v).
 
@@ -190,7 +202,7 @@ Theorem smooth_curves_of_long_reshaping : LongReshaping -> SmoothCurves.
 
 Each completed front has one fewer loop, including when the same run hits several points on an arc. [SurgeryArc.v](SurgeryArc.v) also supplies smooth disjoint reference arcs for any positive scale.
 
-**LongReshaping** remains open. [Tracking.v](Tracking.v) fixes the limiting set from the long-run data and requires transport of every label without contact. The required control is uniform in position and first derivative. For each approximant only finite bounds through order $p+3$ are required. Its duration and distance may depend on the tolerance. [The geometry guide](GEOMETRY.md) explains the verified steps on both sides of this gap.
+[Capture.v](Capture.v) proves **LongReshaping** using [Reshape.v](Reshape.v). [Tracking.v](Tracking.v) fixes the limiting set from the long-run data and requires transport of every label without contact. The required control is uniform in position and first derivative. For each approximant only finite bounds through order $p+3$ are required. Its duration and distance may depend on the tolerance. [The geometry guide](GEOMETRY.md) explains the verified steps on both sides of this gap.
 
 ## Verification record
 
@@ -262,6 +274,16 @@ Print Assumptions Surgery.loop_surgery.
 Check Surgery.smooth_curves_of_long_reshaping.
 Print Assumptions Surgery.smooth_curves_of_long_reshaping.
 Check FiniteLabels.finite_set_capture.
+From Snitch Require Capture Circle Threshold.
+Print Main.SmoothCurves.
+Print Consequences.ExactBy.
+Check Capture.long_reshaping.
+Check Capture.smooth_curves.
+Check Capture.exact_capture.
+Print Assumptions Capture.exact_capture.
+Check Circle.circle_exact_capture.
+Check Circle.concentric_exact_capture.
+Check Threshold.sharp_threshold.
 ~~~
 
 Inspect.v prints theorem types and foundational dependencies side by side. Read the **type** first. A premise in the type is invisible in the axiom list. The checker summary goes to coqchk.txt and the full inspection goes to assumptions.txt. The verification uses Coq's classical real-number library and functional extensionality. No domain-specific axiom is imported.

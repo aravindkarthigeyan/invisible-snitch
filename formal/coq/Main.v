@@ -1,6 +1,5 @@
-(** Formal statement, verified reduction and the boundary of the proof.
-    GeometryStep and AnalysisStep are named propositions. Both are
-    explicit inputs to the reduction. Analysis.v proves AnalysisStep. *)
+(** Formal statement and reduction. Analysis.v proves AnalysisStep.
+    Capture.v proves GeometryStep and the full SmoothCurves theorem. *)
 From Coq Require Import Reals Psatz.
 From Snitch Require Import Model Speed Uniqueness Glue Similarity
   Sweep Bridge RationalArc Nonlinear Curved.
@@ -49,7 +48,7 @@ Definition SmallGraph (p:nat) (e:R) (f0:R->R) :=
 Definition SmoothCurves : Prop :=
   forall (C:Family) (v:R), FamilyOfCurves C -> 0<v<1 -> Wins v C.
 
-(** Open geometric obligation. Supply a finite physical prefix with the
+(** Geometric statement proved in Capture.v. Supply a finite physical prefix with the
     specified alternatives at its end, for any required precision. *)
 Definition GeometryStep : Prop :=
   forall (p:nat) (C:Family), (2<=p)%nat -> FamilyOfCurves C ->
