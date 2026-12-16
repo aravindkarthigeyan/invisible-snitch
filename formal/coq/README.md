@@ -12,7 +12,9 @@ Theorem exact_capture (C:Family) (v:R) (family:FamilyOfCurves C) (speed:0<v<1) :
     exists T:R, ExactBy v C T.
 ~~~
 
-[Circle.v](Circle.v) applies this to every circle of positive radius centered at the origin, and to any finite list of such radii. [Threshold.v](Threshold.v) permits an arbitrary subset of the smooth family and the origin. If that subset contains at least one nonzero point, the condition $v<1$ is necessary and sufficient among positive speeds.
+**For a direct check of the original game, read [Directions.v](Directions.v).** Its theorem statement uses only real coordinates, elementary functions and derivatives. It displays the speed bound, the quantifier over every starting angle, strict separation before contact and equality at contact.
+
+[Circle.v](Circle.v) applies the general theorem to every circle of positive radius centered at the origin, and to any finite list of such radii. [Threshold.v](Threshold.v) permits an arbitrary subset of the smooth family and the origin. If that subset contains at least one nonzero point, the condition $v<1$ is necessary and sufficient among positive speeds.
 
 The [geometry guide](GEOMETRY.md) traces the proof from the first loop cut to physical reshaping and the final sweep. The formal proof differs from the [manuscript](../../paper/smooth-curves/curves.tex). In particular it uses a straight turn with an exact cancellation, a graph-based construction of the Hamiltonian, and a modified transport proof. See [how to reproduce the checks](#reproduce-and-inspect).
 
@@ -274,7 +276,7 @@ Print Assumptions Surgery.loop_surgery.
 Check Surgery.smooth_curves_of_long_reshaping.
 Print Assumptions Surgery.smooth_curves_of_long_reshaping.
 Check FiniteLabels.finite_set_capture.
-From Snitch Require Capture Circle Threshold.
+From Snitch Require Capture Circle Threshold Directions.
 Print Main.SmoothCurves.
 Print Consequences.ExactBy.
 Check Capture.long_reshaping.
@@ -284,6 +286,8 @@ Print Assumptions Capture.exact_capture.
 Check Circle.circle_exact_capture.
 Check Circle.concentric_exact_capture.
 Check Threshold.sharp_threshold.
+Check Directions.all_directions.
+Print Assumptions Directions.all_directions.
 ~~~
 
 Inspect.v prints theorem types and foundational dependencies side by side. Read the **type** first. A premise in the type is invisible in the axiom list. The checker summary goes to coqchk.txt and the full inspection goes to assumptions.txt. The verification uses Coq's classical real-number library and functional extensionality. No domain-specific axiom is imported.

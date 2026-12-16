@@ -56,6 +56,7 @@ CutArcs.v
 CutLimits.v
 Density.v
 DensityDef.v
+Directions.v
 DivideInterior.v
 DivideZero.v
 Earlier.v

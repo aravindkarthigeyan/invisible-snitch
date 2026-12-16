@@ -40,7 +40,7 @@ Harry first catches the nearest candidate on the ray and waits. This opens the l
 
 The theorem covers a finite disjoint union of smooth compact embedded arcs and simple closed curves avoiding Harry's starting point. The path may depend on the curves and the known speed. The draft gives no numerical deadline.
 
-[**The Coq proof**](formal/coq/Capture.v) gives one finite deadline and one predetermined path for all starting points. [Circle.v](formal/coq/Circle.v) verifies the original circle problem for every positive radius and every fixed $0<v<1$. It also covers any finite list of concentric circles. [Threshold.v](formal/coq/Threshold.v) proves that the speed threshold is sharp whenever the starting set contains a nonzero point. See the [proof guide](formal/coq/GEOMETRY.md) and [verification commands](formal/coq/#reproduce-and-inspect).
+[**The Coq proof**](formal/coq/Capture.v) gives one finite deadline and one predetermined path for all starting points. [Directions.v](formal/coq/Directions.v) states and proves the original circle result in coordinates for every positive radius and every fixed $0<v<1$. [Circle.v](formal/coq/Circle.v) covers any finite list of concentric circles. [Threshold.v](formal/coq/Threshold.v) proves that the speed threshold is sharp whenever the starting set contains a nonzero point. See the [proof guide](formal/coq/GEOMETRY.md) and [verification commands](formal/coq/#reproduce-and-inspect).
 
 ## The original circle result
 
