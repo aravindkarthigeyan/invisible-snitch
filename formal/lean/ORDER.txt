@@ -1,0 +1,254 @@
+layer 0:
+  Chain                    89 lines  
+  ChartInverse            171 lines  
+  Clock                   117 lines  
+  CriticalValues          111 lines  
+  FrameDef                  9 lines  
+  Geometry                246 lines  partial (straight runs not yet ported)
+  HamIteration            109 lines  
+  Iteration               401 lines  
+  Label                   118 lines  
+  Model                    44 lines  done
+  Quotient                391 lines  
+  RationalArc             228 lines  
+  SegmentInverse          127 lines  
+  Shear                   958 lines  
+  Slopes                   97 lines  
+  Transform               497 lines  
+layer 1:
+  ChartMotion             158 lines  
+  Euler                    54 lines  
+  Flow                    299 lines  
+  GlobalInverse           187 lines  
+  Glue                    409 lines  
+  HamDecomp               223 lines  
+  HamStability             85 lines  
+  Metric                   50 lines  
+  Nonlinear               125 lines  
+  Similarity              156 lines  
+  Uniqueness              242 lines  done
+layer 2:
+  HamStep                 134 lines  
+  InverseSmooth           132 lines  
+  MovingFrame             429 lines  
+  Offset                    8 lines  
+  Prefix                  179 lines  
+  Speed                   339 lines  
+  SweepCore               203 lines  
+  Waiting                 154 lines  
+layer 3:
+  AnalysisBase             32 lines  
+  Axis                     96 lines  
+  CharEst                 127 lines  
+  CrossingInverse         209 lines  
+  Curved                  138 lines  
+  CutLimits               106 lines  
+  HamJet                  143 lines  
+  SimilarStage             78 lines  
+  Sweep                    95 lines  
+layer 4:
+  AverageDef               22 lines  
+  Bridge                  221 lines  
+  CharPaths               153 lines  
+  DensityDef               43 lines  
+  EulerTower               25 lines  
+  FastSweep               159 lines  
+  FrontRoot               210 lines  
+  HamJetNear               87 lines  
+  Joint                   115 lines  
+  SignedChart             100 lines  
+  StereoDef                23 lines  
+layer 5:
+  Algebra                 379 lines  
+  Bearing                 267 lines  
+  Bernstein               118 lines  
+  CharVal                 144 lines  
+  ChartLimit               95 lines  
+  CoefficientSyntax        56 lines  
+  Complete                162 lines  
+  EulerAlgebra            181 lines  
+  FrameBounds             328 lines  
+  HamTracking             141 lines  
+  Main                    138 lines  
+  PowerMean               222 lines  
+  ScaleLimits              70 lines  
+  StraightRun             243 lines  
+  TimeExtension           233 lines  
+  Transverse              124 lines  
+  TransverseSides          76 lines  
+layer 6:
+  AverageCore             174 lines  
+  BackDef                  12 lines  
+  BackWait                126 lines  
+  Boundary                 56 lines  
+  CharTaylor              105 lines  
+  CoefficientOrders        74 lines  
+  Density                 122 lines  
+  Earlier                 162 lines  
+  EulerProduct            208 lines  
+  FiniteLabels            185 lines  
+  Fixed                   111 lines  
+  Initial                 352 lines  
+  LocalArc                210 lines  
+  RayDef                   15 lines  
+  RotateFamily             83 lines  
+  Scalars                 327 lines  
+  SmoothWait              140 lines  
+  Stereo                  133 lines  
+  StopScale                87 lines  
+layer 7:
+  AverageEuler             96 lines  
+  BackChart               104 lines  
+  BackRoot                217 lines  
+  CharSolve               188 lines  
+  CoefficientDerivative    82 lines  
+  CoefficientEstimates    386 lines  
+  FirstCut                127 lines  
+  Flatten                 127 lines  
+  InitialLip              265 lines  
+  RayFinite               159 lines  
+  RaySlope                150 lines  
+layer 8:
+  Average                 187 lines  
+  BackOrdinary            165 lines  
+  Coefficients             47 lines  
+  CompletedSeparation     166 lines  
+  EulerTransport          124 lines  
+  Evolution               124 lines  
+  FrontChart              208 lines  
+  JetBounds               128 lines  
+  RayFamily                94 lines  
+layer 9:
+  DivideZero              139 lines  
+  GraphInverse            116 lines  
+  LandingBounds           135 lines  
+  LandingRate             187 lines  
+  LoopRay                 174 lines  
+  Means                    45 lines  
+  PolarSmooth              83 lines  
+  RadialGlue              321 lines  
+  Reconstruct             126 lines  
+  RotateBearing            88 lines  
+  SmallPDE                 79 lines  
+layer 10:
+  AlignRay                145 lines  
+  ArcGraph                148 lines  
+  DivideInterior          164 lines  
+  LandingChart            120 lines  
+  Mixed                   127 lines  
+layer 11:
+  FarArcs                 232 lines  
+  Landing                 117 lines  
+  LoopCut                 137 lines  
+  OffAxis                 228 lines  
+  Stack                    81 lines  
+  StopChart                80 lines  
+layer 12:
+  Analysis                101 lines  
+  ArcStability            233 lines  
+  GenericAxis             188 lines  
+  Intrinsic               267 lines  
+  RegularMotion           178 lines  
+  StopParam               200 lines  
+layer 13:
+  BackParam               176 lines  
+  Consequences             85 lines  
+  CriticalLimits          252 lines  
+  OrdinaryMotion          325 lines  
+  Shorten                 199 lines  
+  StopCompletion           41 lines  
+layer 14:
+  BackCompletion          104 lines  
+  CutArcs                  67 lines  
+  EndpointChart           217 lines  
+  FarLanding              129 lines  
+  PowerParameters         232 lines  
+  Sharper                 118 lines  
+  ShearShorten             46 lines  
+  Unwrap                  196 lines  
+layer 15:
+  CompletedRun            148 lines  
+  EarlierChart            285 lines  
+  Maneuvers               119 lines  
+  Oscillation             175 lines  
+  RobustLanding            49 lines  
+layer 16:
+  ArcParameters           124 lines  
+  LongRun                 156 lines  
+  LoopCompression         151 lines  
+layer 17:
+  ArcTrace                147 lines  
+  LongBounds              503 lines  
+  OpeningEnds             124 lines  
+  Tracking                 60 lines  
+layer 18:
+  ArcCompletion            80 lines  
+  LoopGlue                154 lines  
+  OrdinaryProfile         181 lines  
+  Reduction               129 lines  
+  WordMotion               28 lines  
+layer 19:
+  CriticalRun             327 lines  
+  FrameShift              211 lines  
+  LoopOpening             156 lines  
+  SurgeryPieces            37 lines  
+  TurnData                112 lines  
+  WordComposition         149 lines  
+layer 20:
+  CriticalBounds          294 lines  
+  ProfileList             219 lines  
+  SurgeryMotion           104 lines  
+  TurnCancellation         98 lines  
+  TurnFields              315 lines  
+  Untouched                36 lines  
+layer 21:
+  ProfileArc              153 lines  
+  ProfileLaunch           391 lines  
+  ShortenCurve            132 lines  
+  TurnOutput               95 lines  
+layer 22:
+  ShortenJets             140 lines  
+  StretchData             257 lines  
+  SurgeryArc               63 lines  
+  TurnRegular              86 lines  
+layer 23:
+  AxialStretch            207 lines  
+  ShortenIdeal            163 lines  
+  StraightTurnProof       120 lines  
+  Surgery                 149 lines  
+  TensorHamiltonian        95 lines  
+layer 24:
+  GraphIsolation           73 lines  
+  Reshape                  91 lines  
+  TensorBox               141 lines  
+  TensorCutoff             95 lines  
+  WideGraph               190 lines  
+layer 25:
+  ShortenExtension        169 lines  
+  TensorLift              104 lines  
+  TurnLaw                  32 lines  
+layer 26:
+  TensorDensity           131 lines  
+  TurnLimits              136 lines  
+  TurnStretch             107 lines  
+layer 27:
+  Shortening               15 lines  
+  SwapBalancing           221 lines  
+  SwapKicks               218 lines  
+  TurnScaled               20 lines  
+layer 28:
+  TurnAssembly             82 lines  
+  TurnMean                 64 lines  
+layer 29:
+  TurnJacobian            103 lines  
+layer 30:
+  TurnEstimate             95 lines  
+layer 31:
+  Capture                  34 lines  
+layer 32:
+  Circle                  189 lines  
+  Placement               109 lines  
+  Threshold                42 lines  
+layer 33:
+  Directions               47 lines  
+  Inspect                 447 lines  
